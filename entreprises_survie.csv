@@ -1,0 +1,55 @@
+territoire,statut,annee,survie
+guadeloupe,Ensemble,0,1.0
+guadeloupe,Ensemble,1,0.921
+guadeloupe,Ensemble,2,0.893
+guadeloupe,Ensemble,3,0.86
+guadeloupe,Ensemble,4,0.82
+guadeloupe,Ensemble,5,0.783
+guadeloupe,Entrepreneurs individuels,0,1.0
+guadeloupe,Entrepreneurs individuels,1,0.854
+guadeloupe,Entrepreneurs individuels,2,0.808
+guadeloupe,Entrepreneurs individuels,3,0.754
+guadeloupe,Entrepreneurs individuels,4,0.695
+guadeloupe,Entrepreneurs individuels,5,0.646
+guadeloupe,Sociétés,0,1.0
+guadeloupe,Sociétés,1,0.988
+guadeloupe,Sociétés,2,0.978
+guadeloupe,Sociétés,3,0.966
+guadeloupe,Sociétés,4,0.945
+guadeloupe,Sociétés,5,0.921
+martinique,Ensemble,0,1.0
+martinique,Ensemble,1,0.944
+martinique,Ensemble,2,0.923
+martinique,Ensemble,3,0.899
+martinique,Ensemble,4,0.872
+martinique,Ensemble,5,0.84
+martinique,Entrepreneurs individuels,0,1.0
+martinique,Entrepreneurs individuels,1,0.857
+martinique,Entrepreneurs individuels,2,0.811
+martinique,Entrepreneurs individuels,3,0.761
+martinique,Entrepreneurs individuels,4,0.705
+martinique,Entrepreneurs individuels,5,0.661
+martinique,Sociétés,0,1.0
+martinique,Sociétés,1,0.989
+martinique,Sociétés,2,0.982
+martinique,Sociétés,3,0.972
+martinique,Sociétés,4,0.96
+martinique,Sociétés,5,0.934
+france_hexagonale,Ensemble,0,1.0
+france_hexagonale,Ensemble,1,0.906
+france_hexagonale,Ensemble,2,0.837
+france_hexagonale,Ensemble,3,0.772
+france_hexagonale,Ensemble,4,0.718
+france_hexagonale,Ensemble,5,0.671
+france_hexagonale,Entrepreneurs individuels,0,1.0
+france_hexagonale,Entrepreneurs individuels,1,0.878
+france_hexagonale,Entrepreneurs individuels,2,0.799
+france_hexagonale,Entrepreneurs individuels,3,0.729
+france_hexagonale,Entrepreneurs individuels,4,0.677
+france_hexagonale,Entrepreneurs individuels,5,0.634
+france_hexagonale,Sociétés,0,1.0
+france_hexagonale,Sociétés,1,0.965
+france_hexagonale,Sociétés,2,0.921
+france_hexagonale,Sociétés,3,0.865
+france_hexagonale,Sociétés,4,0.807
+france_hexagonale,Sociétés,5,0.75

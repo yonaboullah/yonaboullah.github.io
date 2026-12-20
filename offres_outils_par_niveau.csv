@@ -1,0 +1,41 @@
+niveau,outil,nb,n_offres
+Débutant accepté,SQL,71,119
+Débutant accepté,Power BI,41,119
+Débutant accepté,Excel,25,119
+Débutant accepté,Python,32,119
+Débutant accepté,Statistiques,27,119
+Débutant accepté,Tableau,11,119
+Débutant accepté,R,6,119
+Débutant accepté,Anglais,30,119
+Débutant accepté,ETL/ELT,22,119
+Débutant accepté,IA (mentionnée),24,119
+1-2 ans,SQL,98,143
+1-2 ans,Power BI,68,143
+1-2 ans,Excel,28,143
+1-2 ans,Python,55,143
+1-2 ans,Statistiques,35,143
+1-2 ans,Tableau,31,143
+1-2 ans,R,8,143
+1-2 ans,Anglais,50,143
+1-2 ans,ETL/ELT,47,143
+1-2 ans,IA (mentionnée),38,143
+3-4 ans,SQL,27,36
+3-4 ans,Power BI,24,36
+3-4 ans,Excel,8,36
+3-4 ans,Python,12,36
+3-4 ans,Statistiques,17,36
+3-4 ans,Tableau,8,36
+3-4 ans,R,1,36
+3-4 ans,Anglais,15,36
+3-4 ans,ETL/ELT,5,36
+3-4 ans,IA (mentionnée),11,36
+5 ans et +,SQL,66,108
+5 ans et +,Power BI,32,108
+5 ans et +,Excel,14,108
+5 ans et +,Python,25,108
+5 ans et +,Statistiques,19,108
+5 ans et +,Tableau,17,108
+5 ans et +,R,4,108
+5 ans et +,Anglais,30,108
+5 ans et +,ETL/ELT,27,108
+5 ans et +,IA (mentionnée),22,108

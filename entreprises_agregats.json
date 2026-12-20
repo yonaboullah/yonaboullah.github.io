@@ -1,0 +1,477 @@
+{
+ "source": "Base Sirene (INSEE) via l'API Huwise (anciennement Opendatasoft), jeu economicref-france-sirene-v3",
+ "perimetre": "Unités légales dont le siège est en Guadeloupe (971), créées 2010-2025 : entrepreneurs individuels (1000), sociétés commerciales (5xxx) et SCEA (6597). Entreprises cessées sans date de fermeture exclues des calculs de survie.",
+ "definition_survie": "Une entreprise créée l'année N 'survit à k ans' si elle est encore active au 31/12 de l'année N+k (date de fermeture > N+k ou absente).",
+ "creations": {
+  "2010": {
+   "ei": 3551,
+   "soc": 1565
+  },
+  "2011": {
+   "ei": 3318,
+   "soc": 1566
+  },
+  "2012": {
+   "ei": 3064,
+   "soc": 1470
+  },
+  "2013": {
+   "ei": 2631,
+   "soc": 1481
+  },
+  "2014": {
+   "ei": 2352,
+   "soc": 1504
+  },
+  "2015": {
+   "ei": 2096,
+   "soc": 1766
+  },
+  "2016": {
+   "ei": 1886,
+   "soc": 2130
+  },
+  "2017": {
+   "ei": 1962,
+   "soc": 2420
+  },
+  "2018": {
+   "ei": 2360,
+   "soc": 2585
+  },
+  "2019": {
+   "ei": 2749,
+   "soc": 2694
+  },
+  "2020": {
+   "ei": 2750,
+   "soc": 2509
+  },
+  "2021": {
+   "ei": 3296,
+   "soc": 2943
+  },
+  "2022": {
+   "ei": 3980,
+   "soc": 3315
+  },
+  "2023": {
+   "ei": 4233,
+   "soc": 3283
+  },
+  "2024": {
+   "ei": 4525,
+   "soc": 3096
+  },
+  "2025": {
+   "ei": 4626,
+   "soc": 3504
+  }
+ },
+ "courbe_survie_cohortes_2014_2020": {
+  "guadeloupe": {
+   "1": {
+    "ei": 0.854,
+    "soc": 0.988,
+    "all": 0.921
+   },
+   "2": {
+    "ei": 0.808,
+    "soc": 0.978,
+    "all": 0.893
+   },
+   "3": {
+    "ei": 0.754,
+    "soc": 0.966,
+    "all": 0.86
+   },
+   "4": {
+    "ei": 0.695,
+    "soc": 0.945,
+    "all": 0.82
+   },
+   "5": {
+    "ei": 0.646,
+    "soc": 0.921,
+    "all": 0.783
+   }
+  },
+  "martinique": {
+   "1": {
+    "ei": 0.857,
+    "soc": 0.989,
+    "all": 0.944
+   },
+   "2": {
+    "ei": 0.811,
+    "soc": 0.982,
+    "all": 0.923
+   },
+   "3": {
+    "ei": 0.761,
+    "soc": 0.972,
+    "all": 0.899
+   },
+   "4": {
+    "ei": 0.705,
+    "soc": 0.96,
+    "all": 0.872
+   },
+   "5": {
+    "ei": 0.661,
+    "soc": 0.934,
+    "all": 0.84
+   }
+  },
+  "france_hexagonale": {
+   "1": {
+    "ei": 0.878,
+    "soc": 0.965,
+    "all": 0.906
+   },
+   "2": {
+    "ei": 0.799,
+    "soc": 0.921,
+    "all": 0.837
+   },
+   "3": {
+    "ei": 0.729,
+    "soc": 0.865,
+    "all": 0.772
+   },
+   "4": {
+    "ei": 0.677,
+    "soc": 0.807,
+    "all": 0.718
+   },
+   "5": {
+    "ei": 0.634,
+    "soc": 0.75,
+    "all": 0.671
+   }
+  },
+  "n_martinique": 32975,
+  "n_france_hexagonale": 4467089
+ },
+ "survie_par_cohorte": {
+  "2010": {
+   "n": 5116,
+   "s3": 0.835,
+   "s5": 0.776
+  },
+  "2011": {
+   "n": 4884,
+   "s3": 0.815,
+   "s5": 0.759
+  },
+  "2012": {
+   "n": 4534,
+   "s3": 0.796,
+   "s5": 0.746
+  },
+  "2013": {
+   "n": 4112,
+   "s3": 0.809,
+   "s5": 0.772
+  },
+  "2014": {
+   "n": 3856,
+   "s3": 0.806,
+   "s5": 0.77
+  },
+  "2015": {
+   "n": 3862,
+   "s3": 0.845,
+   "s5": 0.789
+  },
+  "2016": {
+   "n": 4016,
+   "s3": 0.875,
+   "s5": 0.803
+  },
+  "2017": {
+   "n": 4382,
+   "s3": 0.869,
+   "s5": 0.801
+  },
+  "2018": {
+   "n": 4945,
+   "s3": 0.883,
+   "s5": 0.816
+  },
+  "2019": {
+   "n": 5443,
+   "s3": 0.882,
+   "s5": 0.772
+  },
+  "2020": {
+   "n": 5259,
+   "s3": 0.847,
+   "s5": 0.741
+  },
+  "2021": {
+   "n": 6239,
+   "s3": 0.81,
+   "s5": null
+  },
+  "2022": {
+   "n": 7295,
+   "s3": 0.79,
+   "s5": null
+  }
+ },
+ "secteurs": {
+  "Services administratifs et de soutien": {
+   "tot": 12338,
+   "y2015": 464,
+   "y2025": 1346,
+   "s3": 0.898,
+   "s5": 0.839
+  },
+  "Finance et assurance": {
+   "tot": 1399,
+   "y2015": 74,
+   "y2025": 96,
+   "s3": 0.862,
+   "s5": 0.812
+  },
+  "Immobilier": {
+   "tot": 5871,
+   "y2015": 203,
+   "y2025": 768,
+   "s3": 0.926,
+   "s5": 0.88
+  },
+  "Activités spécialisées, scientifiques et techniques": {
+   "tot": 7966,
+   "y2015": 332,
+   "y2025": 725,
+   "s3": 0.825,
+   "s5": 0.728
+  },
+  "Agriculture, sylviculture et pêche": {
+   "tot": 3404,
+   "y2015": 195,
+   "y2025": 207,
+   "s3": 0.956,
+   "s5": 0.935
+  },
+  "Arts, spectacles et loisirs": {
+   "tot": 2036,
+   "y2015": 101,
+   "y2025": 166,
+   "s3": 0.829,
+   "s5": 0.759
+  },
+  "Autres services (coiffure, beauté…)": {
+   "tot": 4713,
+   "y2015": 135,
+   "y2025": 550,
+   "s3": 0.834,
+   "s5": 0.73
+  },
+  "Commerce et réparation auto": {
+   "tot": 13755,
+   "y2015": 724,
+   "y2025": 1088,
+   "s3": 0.811,
+   "s5": 0.716
+  },
+  "Construction": {
+   "tot": 7544,
+   "y2015": 366,
+   "y2025": 561,
+   "s3": 0.902,
+   "s5": 0.819
+  },
+  "Enseignement": {
+   "tot": 3673,
+   "y2015": 196,
+   "y2025": 296,
+   "s3": 0.739,
+   "s5": 0.644
+  },
+  "Hébergement et restauration": {
+   "tot": 7773,
+   "y2015": 377,
+   "y2025": 626,
+   "s3": 0.857,
+   "s5": 0.768
+  },
+  "Industrie manufacturière": {
+   "tot": 4960,
+   "y2015": 196,
+   "y2025": 480,
+   "s3": 0.901,
+   "s5": 0.813
+  },
+  "Information et communication": {
+   "tot": 2482,
+   "y2015": 113,
+   "y2025": 244,
+   "s3": 0.847,
+   "s5": 0.754
+  },
+  "Santé humaine et action sociale": {
+   "tot": 4953,
+   "y2015": 257,
+   "y2025": 366,
+   "s3": 0.845,
+   "s5": 0.794
+  },
+  "Transports et entreposage": {
+   "tot": 3086,
+   "y2015": 97,
+   "y2025": 455,
+   "s3": 0.81,
+   "s5": 0.723
+  }
+ },
+ "activites_survie5_cohortes_2014_2020": [
+  [
+   "Location de machines et équipements",
+   1703,
+   0.985
+  ],
+  [
+   "Culture et élevage associés",
+   367,
+   0.97
+  ],
+  [
+   "Location de biens immobiliers",
+   1505,
+   0.938
+  ],
+  [
+   "Cultures non permanentes",
+   549,
+   0.936
+  ],
+  [
+   "Médecins et dentistes",
+   310,
+   0.903
+  ],
+  [
+   "Construction de bâtiments",
+   379,
+   0.902
+  ],
+  [
+   "Hébergement touristique (gîtes, locations courte durée)",
+   841,
+   0.882
+  ],
+  [
+   "Autres travaux de construction spécialisés",
+   656,
+   0.837
+  ],
+  [
+   "Location de véhicules",
+   767,
+   0.836
+  ],
+  [
+   "Électricité, plomberie, installation",
+   716,
+   0.803
+  ],
+  [
+   "Autres activités de santé (infirmiers, kinés…)",
+   1481,
+   0.789
+  ],
+  [
+   "Commerce de détail non spécialisé (supérettes…)",
+   510,
+   0.776
+  ],
+  [
+   "Travaux de finition",
+   677,
+   0.742
+  ],
+  [
+   "Garages auto",
+   398,
+   0.739
+  ],
+  [
+   "Informatique et programmation",
+   380,
+   0.739
+  ],
+  [
+   "Commerce de détail spécialisé",
+   1006,
+   0.738
+  ],
+  [
+   "Services personnels (coiffure, esthétique…)",
+   1180,
+   0.738
+  ],
+  [
+   "Nettoyage",
+   419,
+   0.721
+  ],
+  [
+   "Architecture et ingénierie",
+   326,
+   0.718
+  ],
+  [
+   "Restaurants et food trucks",
+   1767,
+   0.709
+  ],
+  [
+   "Conseil de gestion",
+   1249,
+   0.697
+  ],
+  [
+   "Activités récréatives et de loisirs",
+   357,
+   0.692
+  ],
+  [
+   "Vente hors magasin (en ligne, à distance…)",
+   1037,
+   0.687
+  ],
+  [
+   "Services de bureau (secrétariat, photocopie…)",
+   467,
+   0.657
+  ],
+  [
+   "Autres enseignements (cours, coaching…)",
+   1217,
+   0.654
+  ],
+  [
+   "Agences immobilières",
+   396,
+   0.652
+  ],
+  [
+   "Intermédiaires du commerce de gros",
+   349,
+   0.607
+  ],
+  [
+   "Vente sur les marchés",
+   424,
+   0.486
+  ],
+  [
+   "Services auxiliaires des transports",
+   303,
+   0.479
+  ]
+ ]
+}
