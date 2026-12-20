@@ -93,6 +93,7 @@
         <p>Chez PHRONESIS, une agence de l'économie sociale et solidaire en Guyane, les données étaient dispersées sur l'ordinateur du dirigeant. J'ai audité les fichiers, construit en Python un registre des sources qui les inventorie, puis un outil qui les range selon une structure standardisée. Il fonctionne sous Windows et Linux, avec une interface sans code et un mode d'emploi.</p>
         <ul class="tags"><li>Python</li><li>Automatisation</li><li>Audit de données</li><li>Documentation</li><li>FitSM</li></ul>
         <div class="act"><span class="btn" aria-disabled="true" style="cursor:default">Voir le projet</span></div>
+        <p class="mute" style="font-size:14px;margin:8px 0 0">Bientôt disponible : projet en cours de finalisation.</p>
       </div>
       <div class="chart" aria-label="Schéma : fichiers éparpillés, inventaire Python, registre des sources, rangement automatique" role="img">
         <div class="flow">
@@ -176,7 +177,7 @@ document.getElementById("liste").innerHTML=projets.map(p=>`
    <div class="k">${esc(p.k)}</div><div class="klab">${esc(p.klab)}</div>
    <p>${esc(p.phrase)}</p>
    <ul class="tags">${p.outils.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
-   <div class="act">${p.pret===false?'<span class="btn" aria-disabled="true" style="cursor:default">Voir le projet</span>':`<a class="btn" href="${p.url}">Voir le projet</a>`}</div>
+   <div class="act">${p.pret===false?'<span class="btn" aria-disabled="true" style="cursor:default">Voir le projet</span>':`<a class="btn" href="${p.url}">Voir le projet</a>`}</div>${p.pret===false?'<p class="mute" style="font-size:14px;margin:8px 0 0">Bientôt disponible : projet en cours de finalisation.</p>':''}
   </div>
   ${p.pret===false?`<div class="chart"><img src="${p.img}" alt="${esc(p.alt)}"></div>`:`<a class="chart" href="${p.url}" aria-label="Ouvrir le projet ${esc(p.titre)}"><img src="${p.img}" alt="${esc(p.alt)}"></a>`}
  </article>`).join("");
