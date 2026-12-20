@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chlordécone dans l&#x27;eau</title>
+<meta name="claude:search" content="Projet d&#x27;analyse de données sur le chlordécone dans l&#x27;eau du robinet en Guadeloupe, de 2016 à 2026, à partir de l&#x27;API Hub&#x27;eau. Page de cas d&#x27;étude avec objectif, données, méthode, graphiques, code Python, R et conclusion.">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{background:var(--sea);color:#fff}
+.phero .theme{color:#ffd0dd;font-weight:600;margin-bottom:12px}
+.phero p.lead{color:#ffe8ee;font-size:clamp(17px,1.6vw,19px)}
+.phero .fig b{color:#ffd0dd}.phero .fig span{color:#ffe8ee}
+.phero .tags li{background:#ffffff14;color:#fff;border-color:#ffffff30}
+section.band{border-top:1px solid var(--line);padding-block:clamp(20px,3vw,40px)}
+section h2{margin-bottom:.6em}
+.codeblk{margin:8px 0 34px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:48px;color:var(--ink)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h2{margin:0}
+details.sec[open]>summary{margin-bottom:.8em}
+.sombar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.sombar .scroll{padding:0;border:0;flex:1 1 auto}
+.plier{display:flex;gap:8px;flex:none}
+.plier button{font:inherit;font-size:14px;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.plier button:hover{border-color:var(--sun)}
+.lecture{background:var(--soft);border-radius:10px;padding:12px 16px;margin:-14px 0 30px;font-size:15.5px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--blue);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.concl{font:600 clamp(19px,2vw,22px)/1.4 Inter,sans-serif;max-width:60ch}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="name" href="index.html">Yona Boullah</a>
+<a href="index.html#projets">Projets</a><a href="index.html#outils">Outils</a><a href="index.html#contact">Contact</a></div></nav>
+<header class="band phero"><div class="wrap">
+<div class="theme">Projet 1 · Santé et environnement</div>
+<h1>Le chlordécone dépasse rarement la limite dans l&#x27;eau du robinet, mais toujours dans les mêmes communes</h1>
+<p class="lead">J'ai étudié les 1 279 analyses de chlordécone faites sur l'eau distribuée en Guadeloupe depuis 2016 pour savoir où et quand l'eau du robinet dépasse la limite réglementaire.</p>
+<ul class="tags"><li>API Hub&#x27;eau</li><li>Python</li><li>pandas</li><li>matplotlib</li><li>R</li><li>ggplot2</li><li>Tableau Public</li></ul>
+<div class="figs"><div class="fig"><b>27</b><span>dépassements de la limite de 0,1 µg/L, soit 2 % des analyses</span></div><div class="fig"><b>4</b><span>communes concernées, toutes au sud de la Basse-Terre</span></div><div class="fig"><b>1,19 µg/L</b><span>pic mesuré à Gourbeyre en décembre 2024, 12 fois la limite</span></div><div class="fig"><b>0</b><span>dépassement en 2025 et sur les 10 premiers mois de 2026</span></div></div>
+</div></header>
+<div class="sombar"><nav class="scroll" aria-label="Sommaire"><a href="#objectif">Objectif</a><a href="#donnees">Données</a><a href="#methode">Méthode</a><a href="#resultats">Résultats</a><a href="#code">Code</a><a href="#conclusion">Conclusion</a></nav><div class="plier"><button type="button" id="toutouvrir">Tout déplier</button><button type="button" id="toutfermer">Tout replier</button></div></div>
+<section class="band" id="objectif"><div class="wrap"><details class="sec" open><summary><h2>Objectif</h2></summary><p>Le chlordécone est un insecticide utilisé de 1973 à 1993 dans les bananeraies de Guadeloupe et de Martinique contre le charançon du bananier. Il se dégrade très lentement : il persiste encore aujourd'hui dans les sols pour des décennies et contamine une partie des eaux, des cultures et des produits de la mer.</p>
+<p><b>Pourquoi c'est un enjeu de santé :</b> le chlordécone perturbe le système hormonal. L'étude Karuprostate (Inserm, CHU de Guadeloupe) a associé l'exposition au chlordécone à un risque accru de cancer de la prostate, cancer dont l'incidence aux Antilles est parmi les plus élevées au monde (environ 164 cas pour 100 000 hommes par an en Guadeloupe, contre 98 dans l'Hexagone). Selon Santé publique France, plus de 80 % des adultes de Guadeloupe et de Martinique ont du chlordécone dans le sang, et un sur six dépasse le seuil de risque sanitaire.</p>
+<p class="mute" style="font-size:14px">Sources : <a href="https://www.santepubliquefrance.fr/les-actualites/chlordecone-et-autres-pesticides-sante-publique-france-presente-aux-antilles-de-nouveaux-resultats">Santé publique France</a> · <a href="https://www.vidal.fr/actualites/37996-chlordecone-plus-de-80-de-la-population-de-guadeloupe-et-martinique-contaminee-selon-une-etude.html">étude d'imprégnation 2026 (Vidal / AFP)</a>.</p>
+<p>L'eau du robinet est l'une des voies d'exposition surveillées : l'ARS y fait rechercher le chlordécone régulièrement, dans le cadre du contrôle sanitaire.</p>
+<p><b>Questions :</b> à quelle fréquence l'eau distribuée dépasse-t-elle la limite de qualité (0,1 µg/L) ? Dans quelles communes ? La situation s'améliore-t-elle depuis 2016 ?</p></details></div></section>
+<section class="band" id="donnees"><div class="wrap"><details class="sec"><summary><h2>Données</h2></summary><p>Pour répondre à la question, il me fallait les résultats officiels des analyses d'eau. Voici comment je les ai obtenus, étape par étape.</p>
+<style>.etape{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 18px;margin:30px 0}.etape>b{font:800 30px/1 Archivo,sans-serif;color:var(--terra)}.etape h3{margin-bottom:.4em}.tbl{overflow-x:auto;margin:12px 0}.tbl table{font-size:14px;min-width:640px}details.cols summary,details.code summary{margin-top:6px}</style>
+
+<div class="etape"><b>1</b><div><h3>Trouver la bonne source</h3>
+<p>Les résultats du contrôle sanitaire de l'eau du robinet sont publics. Ils sont diffusés par <a href="https://hubeau.eaufrance.fr/page/api-qualite-eau-potable">Hub'eau</a>, le portail des données sur l'eau du service public. Hub'eau propose une <b>API</b>, qui permet de récupérer exactement les données voulues.</p></div></div>
+
+<div class="etape"><b>2</b><div><h3>Choisir les bons filtres</h3>
+<p>La base contient des milliers de substances analysées dans toute la France. J'ai posé deux filtres :</p>
+<ul><li><code>code_departement=971</code> : la Guadeloupe ;</li>
+<li><code>code_parametre=1866</code> : le chlordécone. En France, chaque substance recherchée dans l'eau a un numéro officiel dans un référentiel national (le SANDRE).</li></ul>
+<p>L'adresse complète : <code>https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis.csv?code_departement=971&amp;code_parametre=1866&amp;size=5000</code></p></div></div>
+
+<div class="etape"><b>3</b><div><h3>Télécharger les données brutes, sans rien modifier</h3>
+<p>J'ai écrit, avec l'aide d'un assistant de code, un court script Python qui interroge l'API et enregistre le fichier tel quel, en CSV et en Excel. Garder une copie brute permet de toujours pouvoir revenir à la source et de vérifier chaque transformation. Le script, <code>p1_telecharger_brut.py</code>, est présenté dans la partie Code.</p></div></div>
+
+<div class="etape"><b>4</b><div><h3>Découvrir le fichier brut : 1 340 lignes, 31 colonnes</h3>
+<p>Une ligne correspond à <b>une analyse de chlordécone</b> faite sur l'eau du robinet, entre janvier 2016 et octobre 2026. Aperçu de quelques colonnes :</p>
+<div class="tbl"><table><thead><tr><th>date_prelevement</th><th>nom_commune</th><th>resultat_alphanumerique</th><th>resultat_numerique</th><th>nom_reseau</th><th>conformite_limites_pc</th></tr></thead><tbody><tr><td>2026-10-29</td><td>GOURBEYRE</td><td>&lt;0,03</td><td>0.0</td><td>GOURBEYRE BELLE TERRE, GOURBEYRE BOURG</td><td>C</td></tr><tr><td>2026-10-29</td><td>VIEUX-HABITANTS</td><td>&lt;0,03</td><td>0.0</td><td>VIEUX-HABITANTS VANNIBEL</td><td>C</td></tr><tr><td>2026-06-10</td><td>SAINT-BARTHELEMY</td><td>&lt;0,03</td><td>0.0</td><td>SAINT-BARTHELEMY</td><td>N</td></tr><tr><td>2024-12-26</td><td>GOURBEYRE</td><td>1,19</td><td>1.19</td><td>GOURBEYRE BELLE TERRE PALMISTE, GOURBEYRE BELLE TERRE</td><td>N</td></tr><tr><td>2018-02-05</td><td>GOURBEYRE</td><td>N.M.</td><td>(vide)</td><td>GOURBEYRE BOURG, GOURBEYRE BELLE TERRE</td><td>C</td></tr></tbody></table></div>
+<details class="cols"><summary>Voir les 31 colonnes et leur signification</summary>
+<p class="mute" style="font-size:14px;margin-top:8px">« Toujours identique » : la colonne contient exactement la même valeur sur les 1 340 lignes (par exemple « Guadeloupe » ou « Chlordécone »). Elle n'apporte donc aucune information pour comparer les analyses entre elles.</p>
+<div class="tbl"><table><thead><tr><th>Colonne</th><th>Ce qu'elle contient</th><th>Toujours identique ?</th><th>Gardée dans le tableau nettoyé ?</th></tr></thead><tbody><tr><td><code>code_departement</code></td><td>Code du département (971)</td><td>oui</td><td>non</td></tr><tr><td><code>nom_departement</code></td><td>Nom du département</td><td>oui</td><td>non</td></tr><tr><td><code>code_prelevement</code></td><td>Identifiant unique du prélèvement d'eau</td><td>non</td><td>oui, pour repérer les doublons</td></tr><tr><td><code>code_parametre</code></td><td>Code national de la substance analysée (1866 = chlordécone)</td><td>oui</td><td>non</td></tr><tr><td><code>code_parametre_se</code></td><td>Code de la substance dans la base du ministère (« KEPONE », autre nom du chlordécone)</td><td>oui</td><td>non</td></tr><tr><td><code>code_parametre_cas</code></td><td>Numéro CAS, identifiant international de la molécule (143-50-0)</td><td>oui</td><td>non</td></tr><tr><td><code>libelle_parametre</code></td><td>Nom de la substance</td><td>oui</td><td>non</td></tr><tr><td><code>libelle_parametre_maj</code></td><td>Nom de la substance en majuscules</td><td>oui</td><td>non</td></tr><tr><td><code>libelle_parametre_web</code></td><td>Nom grand public de la substance (vide ici)</td><td>oui</td><td>non</td></tr><tr><td><code>code_type_parametre</code></td><td>Type de paramètre (code)</td><td>oui</td><td>non</td></tr><tr><td><code>code_lieu_analyse</code></td><td>Lieu de l'analyse (L = en laboratoire)</td><td>oui</td><td>non</td></tr><tr><td><code>resultat_alphanumerique</code></td><td>Résultat tel qu'écrit par le laboratoire : « <0,03 », « 0,12 », « N.M. »</td><td>non</td><td>oui, c'est le vrai résultat</td></tr><tr><td><code>resultat_numerique</code></td><td>Résultat converti en nombre par la base (vaut 0 quand rien n'est détecté)</td><td>non</td><td>non (affiche 0 même quand on ne peut pas conclure : trompeur)</td></tr><tr><td><code>libelle_unite</code></td><td>Unité (µg/L, microgramme par litre)</td><td>oui</td><td>non</td></tr><tr><td><code>code_unite</code></td><td>Code de l'unité</td><td>oui</td><td>non</td></tr><tr><td><code>limite_qualite_parametre</code></td><td>Limite réglementaire (≤ 0,1 µg/L)</td><td>oui</td><td>non</td></tr><tr><td><code>reference_qualite_parametre</code></td><td>Valeur de référence (vide pour le chlordécone)</td><td>oui</td><td>non</td></tr><tr><td><code>code_commune</code></td><td>Code INSEE de la commune du prélèvement</td><td>non</td><td>oui, pour repérer Saint-Martin et Saint-Barthélemy</td></tr><tr><td><code>nom_commune</code></td><td>Nom de la commune du prélèvement</td><td>non</td><td>oui</td></tr><tr><td><code>nom_uge</code></td><td>Unité de gestion de l'eau</td><td>non</td><td>non</td></tr><tr><td><code>nom_distributeur</code></td><td>Entreprise ou syndicat qui distribue l'eau</td><td>non</td><td>non</td></tr><tr><td><code>nom_moa</code></td><td>Maître d'ouvrage, propriétaire du réseau</td><td>non</td><td>non</td></tr><tr><td><code>code_reseau</code></td><td>Code du ou des réseaux de distribution concernés (parfois plusieurs, séparés par des virgules)</td><td>non</td><td>non (utile pour une analyse plus fine, réseau par réseau)</td></tr><tr><td><code>nom_reseau</code></td><td>Nom du ou des réseaux</td><td>non</td><td>non (même remarque)</td></tr><tr><td><code>pourcentage_debit</code></td><td>Part du débit venant de chaque réseau (souvent non renseignée)</td><td>non</td><td>non</td></tr><tr><td><code>date_prelevement</code></td><td>Date et heure du prélèvement</td><td>non</td><td>oui</td></tr><tr><td><code>conclusion_conformite_prelevement</code></td><td>Conclusion de l'ARS sur l'ensemble du prélèvement, en texte</td><td>non</td><td>non</td></tr><tr><td><code>conformite_limites_bact_prelevement</code></td><td>Conformité bactériologique du prélèvement (C conforme, N non conforme, S sans objet…)</td><td>non</td><td>non</td></tr><tr><td><code>conformite_limites_pc_prelevement</code></td><td>Conformité physico-chimique du prélèvement aux limites (C ou N)</td><td>non</td><td>non</td></tr><tr><td><code>conformite_references_bact_prelevement</code></td><td>Conformité bactériologique aux références de qualité</td><td>non</td><td>non</td></tr><tr><td><code>conformite_references_pc_prelevement</code></td><td>Conformité physico-chimique aux références de qualité</td><td>non</td><td>non</td></tr></tbody></table></div></details></div></div>
+
+<div class="etape"><b>5</b><div><h3>Comprendre comment le tableau a été réalisé</h3>
+<p>Le tableau se remplit au rythme du contrôle sanitaire :</p>
+<ol><li><b>Prélèvement</b> : un agent de l'ARS prélève de l'eau à un robinet du réseau public, selon un calendrier réglementaire (plus un réseau dessert d'habitants, plus il est contrôlé souvent).</li>
+<li><b>Analyse</b> : un laboratoire agréé mesure les substances prévues. Le chlordécone n'est pas recherché à chaque prélèvement ; les contrôles les plus fréquents portent sur les bactéries.</li>
+<li><b>Publication</b> : les résultats entrent dans la base nationale du ministère de la Santé, publiée en open data et reprise par Hub'eau.</li></ol>
+<p>Le chlordécone n'étant recherché que quelques fois par an sur chaque réseau, le tableau reste de taille modeste. Sans le filtre « 1866 », il contiendrait toutes les autres substances et serait beaucoup plus gros.</p></div></div>
+
+<div class="etape"><b>6</b><div><h3>Ce que j'ai remarqué en explorant le brut</h3>
+<ul><li><b>Plusieurs colonnes ont la même valeur sur toutes les lignes</b> (département, nom de la substance, unité, limite…) : c'est logique puisqu'on a filtré sur une seule substance et un seul département. Elles ne servent pas à l'analyse.</li>
+<li><b>Le seuil du laboratoire varie.</b> Les résultats non détectés ne sont pas tous écrits pareil : on trouve « &lt;0,03 », mais aussi « &lt;0,20 » ou « &lt;0,60 », alors que la limite réglementaire est toujours de 0,1 µg/L. Le seuil de quantification, c'est-à-dire la plus petite quantité que le laboratoire sait mesurer, dépend du laboratoire, de la méthode et de l'échantillon. Avec « &lt;0,03 », on peut conclure que l'eau respecte la limite ; avec « &lt;0,60 », non : la vraie valeur peut être 0,05 comme 0,5. Il faudra donc distinguer ces cas au nettoyage.</li>
+<li><b>Le piège de <code>resultat_numerique</code></b> : quand rien n'est détecté, cette colonne met 0, quel que soit le seuil. Un « &lt;0,60 » y apparaît donc comme un 0, comme si tout allait bien. La vraie information est dans <code>resultat_alphanumerique</code>.</li>
+<li><b>Certains résultats sont « N.M. »</b> (non mesurables) et n'ont aucune valeur.</li>
+<li><b>Saint-Martin et Saint-Barthélemy</b> sont rangés dans le 971 alors qu'ils ne font plus partie de la Guadeloupe.</li>
+<li><b>Un même prélèvement pourrait apparaître deux fois</b> (par exemple analysé par deux méthodes) : la colonne <code>code_prelevement</code>, identifiant unique de chaque prélèvement, permettra de le vérifier.</li>
+<li><b>Un prélèvement peut couvrir plusieurs réseaux</b> : la colonne des réseaux contient alors plusieurs noms séparés par des virgules.</li>
+<li>Les colonnes de conformité décrivent <b>tout le prélèvement</b> (toutes les substances analysées ce jour-là), pas seulement le chlordécone : un « N » peut venir d'une autre substance. On ne peut donc pas s'appuyer sur ces colonnes pour conclure sur le chlordécone.</li></ul></div></div>
+
+<div class="etape"><b>7</b><div><h3>Nettoyer : ne garder que ce qui sert</h3>
+<p>À partir de ces observations, j'ai fixé les règles de nettoyage :</p>
+<ul><li>garder les 5 colonnes utiles : l'identifiant du prélèvement (pour repérer les doublons), la date, le code et le nom de la commune, et le résultat du laboratoire ;</li>
+<li>retirer les lignes de Saint-Martin et de Saint-Barthélemy ;</li>
+<li>retirer les résultats non mesurables (« N.M. »), qui n'apportent aucune information ;</li>
+<li>supprimer les doublons : quand un prélèvement a été analysé deux fois, garder le résultat le plus précis ;</li>
+<li>lire le résultat dans <code>resultat_alphanumerique</code>, et donner à chaque analyse un statut : « dépasse la limite », « détecté sous la limite », « non détecté », ou « non concluant » quand le seuil du laboratoire est au-dessus de la limite.</li></ul>
+<p>Je les ai codées en Python (avec l'aide d'un assistant de code) dans le script <code>p1_nettoyage.py</code>, présenté dans la partie Code. Il produit un fichier Excel lisible : une ligne par analyse, puis un onglet par année, par commune, et un onglet des dépassements. Le bilan chiffré du nettoyage est dans la partie Méthode.</p>
+<div class="note" style="margin-top:22px"><p style="margin:0"><b>Mon usage de l'IA.</b> J'utilise un assistant d'IA pour m'aider à écrire le code Python, pas pour analyser à ma place : c'est moi qui fixe les règles de nettoyage et qui vérifie les résultats. Ici, les données sont publiques. Sur des données sensibles (santé, données personnelles), je ne partage avec l'IA que la structure du tableau (noms des colonnes, exemples fictifs) : le code tourne ensuite sur mon poste, et les données ne quittent jamais l'environnement sécurisé.</p></div></div></div></details></div></section>
+<section class="band" id="methode"><div class="wrap"><details class="sec"><summary><h2>Méthode</h2></summary><ol class="steps">
+<li><b>Nettoyage</b>, selon les règles décrites dans la partie Données. Bilan :
+<table style="margin:10px 0 6px;max-width:560px"><tbody>
+<tr><td>Lignes du fichier brut</td><td style="text-align:right;white-space:nowrap">1 340</td></tr>
+<tr><td>Saint-Martin et Saint-Barthélemy retirés</td><td style="text-align:right;white-space:nowrap">− 58</td></tr>
+<tr><td>Résultats non mesurables (« N.M. ») retirés</td><td style="text-align:right;white-space:nowrap">− 2</td></tr>
+<tr><td>Doublon retiré (Trois-Rivières, 5 octobre 2023, analysé deux fois : on garde « &lt;0,03 », plus précis que « &lt;0,06 »)</td><td style="text-align:right;white-space:nowrap">− 1</td></tr>
+<tr><td><b>Analyses conservées</b></td><td style="text-align:right;white-space:nowrap"><b>1 279</b></td></tr>
+</tbody></table>
+Parmi elles, 11 sont « non concluantes » : leur seuil de laboratoire (« &lt;0,15 », « &lt;0,20 », « &lt;0,30 » ou « &lt;0,60 ») est au-dessus de la limite. Elles sont gardées, mais signalées.</li>
+<li><b>Contrôle qualité</b> : le seuil de détection des laboratoires est passé de 0,01 à 0,03 µg/L en 2017. Pour comparer les années entre elles, je ne compte comme « détecté » que les valeurs ≥ 0,03 µg/L. Cette règle vaut pour tout le projet : graphique 1 et tableau de bord.</li>
+<li><b>Analyse</b> : dépassements par année et par commune, taux de détection par commune, frise des dépassements (Python pour les tables, R pour la frise).</li>
+</ol></details></div></section>
+<section class="band" id="resultats"><div class="wrap"><details class="sec"><summary><h2>Résultats</h2></summary><h3>Graphique 1 · Où le chlordécone est-il détecté, et où dépasse-t-il la limite ?</h3><figure style="margin:0"><div class="chart"><img src="charts/p1_communes.svg" alt="Part des analyses où le chlordécone est détecté, par commune"></div><figcaption class="cap">Ce graphique montre la part des analyses où le chlordécone est présent à partir de 0,03 µg/L, le seuil que les laboratoires savent mesurer sur toute la période, qu'il dépasse la limite ou non. En rose foncé : les 4 communes qui ont aussi connu au moins un dépassement. En rose clair : chlordécone détecté, mais toujours sous la limite. Communes avec au moins 20 analyses. Python (matplotlib).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> parmi les communes qui comptent au moins 20 analyses, le chlordécone est détecté dans 11, mais seules 4 d'entre elles (en rose foncé) ont connu des dépassements. Ailleurs, comme à Sainte-Anne ou Port-Louis, il est présent dans environ une analyse sur cinq, mais toujours sous la limite : il circule bien au-delà des communes à risque, à faible dose. Les graphiques suivants se concentrent sur ces 4 communes.</p><h3>Graphique 2 · Les 27 dépassements de la limite, commune par commune</h3><figure style="margin:0"><div class="chart"><img src="charts/p1_frise.svg" alt="Frise des 27 dépassements par commune de 2016 à 2026, taille des points selon la concentration"></div><figcaption class="cap">Chaque point est une analyse au-dessus de 0,1 µg/L ; sa taille suit la concentration. Le pic de 1,19 µg/L date du 26 décembre 2024, d'où sa position juste avant le début de 2025. R (ggplot2).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> les dépassements se concentrent sur 4 communes du sud de la Basse-Terre, la zone historique des bananeraies. Le pic de Gourbeyre fin 2024 atteint 1,19 µg/L, soit 12 fois la limite de 0,1 µg/L : le problème est localisé, mais il peut être sévère ponctuellement.</p><h3>Graphique 3 · Nombre de dépassements par année</h3><figure style="margin:0"><div class="chart"><img src="charts/p1_depassements_annee.svg" alt="Nombre de dépassements par année"></div><figcaption class="cap">Dépassements par année. *2026 : données jusqu'à fin octobre. Python (matplotlib).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> le nombre de dépassements varie de 0 à 5 par an, sans baisse régulière. Aucun n'a été mesuré en 2025 ni en 2026 à ce jour, mais les années calmes de 2019 et 2023 avaient déjà été suivies de hausses : on ne peut pas encore parler d'amélioration durable.</p><h3>Tableau de bord interactif</h3><p>Pour explorer les mêmes données par commune, par année et par statut, j'ai construit un tableau de bord sur Tableau Public : indicateurs clés, carte des communes, courbe du nombre d'analyses par année et liste des dernières analyses. Les trois filtres (commune, année, statut) mettent à jour tous les éléments à la fois.</p><p><a class="btn" href="https://public.tableau.com/app/profile/yona.boullah/viz/ChlordconeGuadeloupe/Tableaudebord1" target="_blank" rel="noopener">Ouvrir le tableau de bord interactif ↗</a></p><figure style="margin:0"><div class="chart"><img src="charts/p1_tableau_bord_tout.png" width="1600" height="1007" loading="lazy" alt="Tableau de bord Tableau Public : 1 279 analyses, 27 dépassements, 11 non concluantes, taux de détection de 7,58 %, avec carte, courbe par année, filtres et tableau des dernières analyses"></div><figcaption class="cap">Vue d'ensemble : 1 279 analyses, 27 dépassements, 11 analyses non concluantes. Le taux de détection (7,58 %, soit 97 analyses) est la part des analyses où le chlordécone est mesuré à partir de 0,03 µg/L, qu'il dépasse la limite ou non. Tableau Public.</figcaption></figure><figure style="margin:0"><div class="chart"><img src="charts/p1_tableau_bord_gourbeyre.png" width="1600" height="1007" loading="lazy" alt="Le même tableau de bord filtré sur Gourbeyre : 95 analyses, 10 dépassements, 2 non concluantes, taux de détection de 14,74 %"></div><figcaption class="cap">Le même tableau de bord filtré sur Gourbeyre : 95 analyses, 10 dépassements, 2 analyses non concluantes. Tableau Public.</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> en filtrant sur Gourbeyre, on isole la commune la plus touchée : 10 des 27 dépassements, et un taux de détection de 14,74 % (14 analyses sur 95), contre 7,58 % pour l'ensemble de la Guadeloupe.</p><div class="grid2"><div><h3>Un problème localisé</h3><p>Les 27 dépassements viennent de Gourbeyre (10), Trois-Rivières (8), Capesterre-Belle-Eau (7) et Vieux-Fort (2) : le sud de la Basse-Terre, zone historique des bananeraies. Aucune commune de Grande-Terre ne dépasse la limite.</p></div>
+<div><h3>Détecté ne veut pas dire dépassé</h3><p>Le chlordécone est aussi détecté sous la limite à Sainte-Anne (21 % des analyses), Port-Louis (21 %), Vieux-Habitants (17 %) et Basse-Terre (10 %). Il est donc présent à faible dose bien au-delà des communes en dépassement.</p></div></div></details></div></section>
+<section class="band" id="code" style="background:var(--soft)"><div class="wrap"><details class="sec"><summary><h2>Code</h2></summary><p class="mute">Le code a été écrit avec l'aide d'une IA (Claude) comme assistant, puis relu, exécuté et vérifié. Les sorties affichées sont celles de l'exécution réelle.</p><div class="codeblk">
+<h3>1. Collecte des données brutes</h3><p class="mute">Téléchargement du fichier tel que Hub'eau le fournit, en CSV et en Excel, sans aucune modification.</p>
+<details ><summary>Afficher le code Python · <code>p1_telecharger_brut.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p1_telecharger_brut.py">Ouvrir le fichier</a> · <button type="button" data-copy="p1_telecharger_brut-py">Copier</button></span></div>
+<pre id="p1_telecharger_brut-py"><code>&quot;&quot;&quot;Projet 1 — Télécharger les données BRUTES du contrôle sanitaire (Hub&#x27;eau), sans aucune transformation.
+
+Une ligne = une analyse de chlordécone faite sur l&#x27;eau du robinet en Guadeloupe
+(Saint-Martin et Saint-Barthélemy compris, comme dans l&#x27;API).
+Sortie, dans un dossier &quot;data&quot; à côté de ce script :
+  - chlordecone_brut.csv  (le fichier tel que Hub&#x27;eau le fournit)
+  - chlordecone_brut.xlsx (le même tableau, à ouvrir dans Excel)
+&quot;&quot;&quot;
+from pathlib import Path
+import pandas as pd
+
+DOSSIER = Path(__file__).resolve().parent / &quot;data&quot;
+DOSSIER.mkdir(exist_ok=True)
+
+URL = (&quot;https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis.csv&quot;
+       &quot;?code_departement=971&amp;code_parametre=1866&amp;size=5000&quot;)
+
+# Hub&#x27;eau renvoie un CSV séparé par des points-virgules ; on garde tout en texte
+# pour ne rien modifier (ex. « &lt;0,03 » reste « &lt;0,03 »).
+brut = pd.read_csv(URL, sep=&quot;;&quot;, dtype=str)
+print(f&quot;{brut.shape[0]} lignes et {brut.shape[1]} colonnes téléchargées&quot;)
+print(&quot;Première analyse :&quot;, brut[&quot;date_prelevement&quot;].min()[:10],
+      &quot;| Dernière analyse :&quot;, brut[&quot;date_prelevement&quot;].max()[:10])
+
+brut.to_csv(DOSSIER / &quot;chlordecone_brut.csv&quot;, sep=&quot;;&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
+try:
+    brut.to_excel(DOSSIER / &quot;chlordecone_brut.xlsx&quot;, index=False)
+    print(f&quot;Fichiers créés dans {DOSSIER} : chlordecone_brut.csv et chlordecone_brut.xlsx&quot;)
+except ImportError:
+    print(f&quot;Fichier créé dans {DOSSIER} : chlordecone_brut.csv (pour l&#x27;Excel : pip install openpyxl)&quot;)
+</code></pre></details></div><div class="codeblk">
+<h3>2. Nettoyage</h3><p class="mute">Application des règles de nettoyage, statut de chaque analyse, export Excel lisible et totaux par année et par commune.</p>
+<details ><summary>Afficher le code Python · <code>p1_nettoyage.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p1_nettoyage.py">Ouvrir le fichier</a> · <button type="button" data-copy="p1_nettoyage-py">Copier</button></span></div>
+<pre id="p1_nettoyage-py"><code>&quot;&quot;&quot;Projet 1 — Nettoyage des données brutes du chlordécone.
+
+Entrée : data/chlordecone_brut.csv (créé par p1_telecharger_brut.py)
+Sortie, dans le dossier &quot;data&quot; à côté de ce script :
+  - chlordecone_resultats.xlsx : tableau nettoyé, lisible dans Excel (un onglet par vue)
+  - chlordecone_agregats.json  : totaux par année et par commune, utilisés par l&#x27;analyse
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+import pandas as pd
+
+DOSSIER = Path(__file__).resolve().parent / &quot;data&quot;
+LIMITE = 0.1  # limite de qualité réglementaire, en µg/L
+
+# --- 1. Lire le fichier brut, en gardant tout en texte -----------------------
+brut = pd.read_csv(DOSSIER / &quot;chlordecone_brut.csv&quot;, sep=&quot;;&quot;, dtype=str)
+print(f&quot;Lignes du fichier brut : {len(brut)}&quot;)
+
+# --- 2. Garder les 5 colonnes utiles ------------------------------------------
+df = brut[[&quot;code_prelevement&quot;, &quot;date_prelevement&quot;, &quot;code_commune&quot;, &quot;nom_commune&quot;,
+           &quot;resultat_alphanumerique&quot;]].copy()
+
+# --- 3. Retirer Saint-Barthélemy (977) et Saint-Martin (978) ------------------
+avant = len(df)
+df = df[df[&quot;code_commune&quot;].str.startswith(&quot;971&quot;)]
+print(f&quot;Saint-Martin et Saint-Barthélemy retirés : {avant - len(df)}&quot;)
+
+
+# --- 4. Lire le résultat du laboratoire --------------------------------------
+def lire_resultat(texte: str):
+    &quot;&quot;&quot;&#x27;&lt;0,03&#x27; -&gt; non détecté, seuil 0.03 ; &#x27;0,12&#x27; -&gt; détecté, 0.12 ; &#x27;N.M.&#x27; -&gt; None.&quot;&quot;&quot;
+    t = texte.replace(&quot;,&quot;, &quot;.&quot;)
+    if t.startswith(&quot;&lt;&quot;):
+        return {&quot;det&quot;: False, &quot;valeur&quot;: 0.0, &quot;lq&quot;: float(t[1:])}
+    try:
+        return {&quot;det&quot;: True, &quot;valeur&quot;: float(t), &quot;lq&quot;: None}
+    except ValueError:
+        return None  # non mesurable
+
+
+lu = df[&quot;resultat_alphanumerique&quot;].map(lire_resultat)
+print(f&quot;Résultats non mesurables (N.M.) retirés : {lu.isna().sum()}&quot;)
+df = df[lu.notna()].join(pd.DataFrame(lu.dropna().tolist(), index=lu.dropna().index))
+
+# --- 5. Supprimer les doublons : on garde le résultat le plus précis ----------
+avant = len(df)
+df = (df.assign(precision=df[&quot;lq&quot;].fillna(0))
+        .sort_values(&quot;precision&quot;)
+        .drop_duplicates(&quot;code_prelevement&quot;, keep=&quot;first&quot;))
+print(f&quot;Doublons de prélèvement retirés : {avant - len(df)}&quot;)
+
+
+# --- 6. Statut de chaque analyse ----------------------------------------------
+def statut(r):
+    if r[&quot;valeur&quot;] &gt; LIMITE:
+        return &quot;dépasse la limite&quot;
+    if not r[&quot;det&quot;] and r[&quot;lq&quot;] &gt; LIMITE:
+        return &quot;non concluant&quot;  # seuil du laboratoire au-dessus de la limite
+    return &quot;détecté sous la limite&quot; if r[&quot;det&quot;] else &quot;non détecté&quot;
+
+
+df[&quot;statut&quot;] = df.apply(statut, axis=1)
+df[&quot;annee&quot;] = df[&quot;date_prelevement&quot;].str[:4]
+print(f&quot;Analyses conservées : {len(df)}&quot;)
+print(df[&quot;statut&quot;].value_counts().to_string())
+
+# --- 7. Tables de synthèse -----------------------------------------------------
+par_annee = df.groupby(&quot;annee&quot;).agg(
+    n=(&quot;valeur&quot;, &quot;size&quot;), det=(&quot;det&quot;, &quot;sum&quot;),
+    ge03=(&quot;valeur&quot;, lambda v: (v &gt;= 0.03).sum()),
+    over=(&quot;statut&quot;, lambda v: (v == &quot;dépasse la limite&quot;).sum()),
+    non_concluant=(&quot;statut&quot;, lambda v: (v == &quot;non concluant&quot;).sum()),
+    max=(&quot;valeur&quot;, &quot;max&quot;))
+par_commune = df.groupby(&quot;nom_commune&quot;).agg(
+    n=(&quot;valeur&quot;, &quot;size&quot;), det=(&quot;det&quot;, &quot;sum&quot;),
+    ge03=(&quot;valeur&quot;, lambda v: (v &gt;= 0.03).sum()),
+    over=(&quot;statut&quot;, lambda v: (v == &quot;dépasse la limite&quot;).sum()), max=(&quot;valeur&quot;, &quot;max&quot;))
+depass = df[df[&quot;statut&quot;] == &quot;dépasse la limite&quot;].sort_values(&quot;date_prelevement&quot;)
+
+json.dump({
+    &quot;par_annee&quot;: par_annee.to_dict(orient=&quot;index&quot;),
+    &quot;par_commune&quot;: par_commune.to_dict(orient=&quot;index&quot;),
+    &quot;depassements&quot;: depass.assign(date=depass[&quot;date_prelevement&quot;].str[:10])
+                          [[&quot;date&quot;, &quot;nom_commune&quot;, &quot;valeur&quot;]].values.tolist(),
+}, open(DOSSIER / &quot;chlordecone_agregats.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;),
+    ensure_ascii=False, default=float)
+
+# --- 8. Version lisible : un fichier Excel avec un onglet par tableau ---------
+detail = (df.assign(date=df[&quot;date_prelevement&quot;].str[:10])
+            [[&quot;code_prelevement&quot;, &quot;date&quot;, &quot;code_commune&quot;, &quot;nom_commune&quot;,
+              &quot;resultat_alphanumerique&quot;, &quot;valeur&quot;, &quot;statut&quot;]]
+            .rename(columns={&quot;nom_commune&quot;: &quot;commune&quot;, &quot;resultat_alphanumerique&quot;: &quot;resultat_labo&quot;,
+                             &quot;valeur&quot;: &quot;valeur_ug_L&quot;})
+            .sort_values(&quot;date&quot;))
+tables = {
+    &quot;Analyses&quot;: detail,
+    &quot;Par année&quot;: par_annee.rename_axis(&quot;annee&quot;).reset_index(),
+    &quot;Par commune&quot;: par_commune.rename_axis(&quot;commune&quot;).reset_index().sort_values(&quot;over&quot;, ascending=False),
+    &quot;Dépassements&quot;: detail[detail[&quot;statut&quot;] == &quot;dépasse la limite&quot;],
+}
+try:
+    with pd.ExcelWriter(DOSSIER / &quot;chlordecone_resultats.xlsx&quot;) as xl:
+        for nom, t in tables.items():
+            t.to_excel(xl, sheet_name=nom, index=False)
+    print(f&quot;Fichier Excel créé : {DOSSIER / &#x27;chlordecone_resultats.xlsx&#x27;}&quot;)
+except ImportError:  # openpyxl absent : on écrit des CSV lisibles par Excel
+    for nom, t in tables.items():
+        t.to_csv(DOSSIER / f&quot;chlordecone_{nom.lower().replace(&#x27; &#x27;, &#x27;_&#x27;)}.csv&quot;,
+                 sep=&quot;;&quot;, decimal=&quot;,&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
+    print(f&quot;Fichiers CSV créés dans {DOSSIER} (pour un fichier Excel : pip install openpyxl)&quot;)
+</code></pre></details></div><div class="codeblk">
+<h3>3. Analyse et graphiques</h3><p class="mute">Chiffres clés et deux graphiques.</p>
+<details open><summary>Afficher le code Python · <code>p1_analyse_chlordecone.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p1_analyse_chlordecone.py">Ouvrir le fichier</a> · <button type="button" data-copy="p1_analyse_chlordecone-py">Copier</button></span></div>
+<pre id="p1_analyse_chlordecone-py"><code>&quot;&quot;&quot;Projet 1 — Le chlordécone dans l&#x27;eau du robinet en Guadeloupe (2016-2026).
+
+Entrée : data/chlordecone_agregats.json (produit par p1_nettoyage.py)
+Sortie : chiffres clés dans la console + 2 graphiques SVG dans charts/
+&quot;&quot;&quot;
+import json
+import pandas as pd
+import matplotlib.pyplot as plt
+from style import appliquer, joli, FRAMBOISE, CORAIL, ENCRE2
+
+LIMITE = 0.1  # limite de qualité réglementaire, en µg/L
+
+appliquer()
+d = json.load(open(&quot;data/chlordecone_agregats.json&quot;, encoding=&quot;utf-8&quot;))
+
+# --- Tables -------------------------------------------------------------
+annees = pd.DataFrame(d[&quot;par_annee&quot;]).T.astype(float)
+annees.index = annees.index.astype(int)
+communes = pd.DataFrame(d[&quot;par_commune&quot;]).T
+depass = pd.DataFrame(d[&quot;depassements&quot;], columns=[&quot;date&quot;, &quot;commune&quot;, &quot;valeur&quot;])
+depass[&quot;date&quot;] = pd.to_datetime(depass[&quot;date&quot;])
+
+# --- Chiffres clés ------------------------------------------------------
+n = int(annees[&quot;n&quot;].sum())
+n_over = len(depass)
+print(f&quot;Analyses de chlordécone : {n}&quot;)
+print(f&quot;Dépassements (&gt; {LIMITE} µg/L) : {n_over} ({n_over / n:.1%})&quot;)
+print(f&quot;Communes concernées : {depass[&#x27;commune&#x27;].nunique()} -&gt; &quot;
+      f&quot;{depass[&#x27;commune&#x27;].value_counts().to_dict()}&quot;)
+print(f&quot;Valeur maximale : {depass[&#x27;valeur&#x27;].max()} µg/L &quot;
+      f&quot;({depass[&#x27;valeur&#x27;].max() / LIMITE:.0f} fois la limite), &quot;
+      f&quot;le {depass.loc[depass[&#x27;valeur&#x27;].idxmax(), &#x27;date&#x27;]:%d/%m/%Y}&quot;)
+print(f&quot;Dernier dépassement : {depass[&#x27;date&#x27;].max():%d/%m/%Y}&quot;)
+print(f&quot;Analyses avec chlordécone détecté (&gt;= 0,03 µg/L) : {int(annees[&#x27;ge03&#x27;].sum())}&quot;)
+
+# --- Graphique 1 : dépassements par année -------------------------------
+fig, ax = plt.subplots(figsize=(8, 3.6))
+ax.bar(annees.index, annees[&quot;over&quot;], color=FRAMBOISE, width=0.62, zorder=3)
+for x, y in annees[&quot;over&quot;].items():
+    ax.text(x, y + 0.12, f&quot;{int(y)}&quot;, ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=10, color=ENCRE2)
+ax.set_xticks(annees.index)
+ax.set_xticklabels([str(a) if a &lt; 2026 else &quot;2026*&quot; for a in annees.index])
+ax.set_ylim(0, 6)
+ax.set_ylabel(&quot;Analyses au-dessus de 0,1 µg/L&quot;)
+ax.grid(axis=&quot;x&quot;, visible=False)
+fig.tight_layout()
+fig.savefig(&quot;charts/p1_depassements_annee.svg&quot;)
+
+# --- Graphique 2 : part d&#x27;analyses où le chlordécone est détecté (&gt;= 0,03 µg/L), par commune
+c = communes[communes[&quot;n&quot;] &gt;= 20].copy()
+c[&quot;taux&quot;] = c[&quot;ge03&quot;] / c[&quot;n&quot;]  # seuil commun à toutes les années
+c = c[c[&quot;ge03&quot;] &gt; 0].sort_values(&quot;taux&quot;)
+couleurs = [FRAMBOISE if o &gt; 0 else CORAIL for o in c[&quot;over&quot;]]
+fig, ax = plt.subplots(figsize=(8, 4.6))
+ax.barh([joli(x) for x in c.index], c[&quot;taux&quot;] * 100, color=couleurs, height=0.62, zorder=3)
+for i, (t, o) in enumerate(zip(c[&quot;taux&quot;], c[&quot;over&quot;])):
+    lab = f&quot;{t:.0%}&quot; + (f&quot;  ·  {int(o)} dépassement{&#x27;s&#x27; if o &gt; 1 else &#x27;&#x27;}&quot; if o else &quot;&quot;)
+    ax.text(t * 100 + 0.6, i, lab.replace(&quot;%&quot;, &quot; %&quot;), va=&quot;center&quot;, fontsize=10, color=ENCRE2)
+ax.set_xlim(0, 40)
+ax.set_xlabel(&quot;Part des analyses où le chlordécone est détecté, à partir de 0,03 µg/L (%)&quot;)
+ax.grid(axis=&quot;y&quot;, visible=False)
+fig.tight_layout()
+fig.savefig(&quot;charts/p1_communes.svg&quot;)
+
+# Export pour le script R et Tableau/Power BI
+depass.to_csv(&quot;data/chlordecone_depassements.csv&quot;, index=False)
+c.assign(commune=c.index).to_csv(&quot;data/chlordecone_communes.csv&quot;, index=False)
+annees.rename_axis(&quot;annee&quot;).to_csv(&quot;data/chlordecone_annees.csv&quot;)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Analyses de chlordécone : 1279
+Dépassements (&gt; 0.1 µg/L) : 27 (2.1%)
+Communes concernées : 4 -&gt; {&#x27;GOURBEYRE&#x27;: 10, &#x27;TROIS-RIVIERES&#x27;: 8, &#x27;CAPESTERRE-BELLE-EAU&#x27;: 7, &#x27;VIEUX-FORT&#x27;: 2}
+Valeur maximale : 1.19 µg/L (12 fois la limite), le 26/12/2024
+Dernier dépassement : 26/12/2024
+Analyses avec chlordécone détecté (&gt;= 0,03 µg/L) : 97</code></pre></div><div class="codeblk">
+<h3>4. Frise des dépassements</h3><p class="mute">Visualisation en R avec ggplot2.</p>
+<details ><summary>Afficher le code R · <code>p1_frise_depassements.R</code></summary>
+<div class="codehead"><span>R</span><span><a href="code/p1_frise_depassements.R">Ouvrir le fichier</a> · <button type="button" data-copy="p1_frise_depassements-R">Copier</button></span></div>
+<pre id="p1_frise_depassements-R"><code># Projet 1 — Frise des dépassements de la limite chlordécone (R / ggplot2)
+# Entrée : data/chlordecone_depassements.csv (exporté par le script Python)
+# Sortie : charts/p1_frise.svg
+
+library(ggplot2)
+library(dplyr)
+
+d &lt;- read.csv(&quot;data/chlordecone_depassements.csv&quot;, encoding = &quot;UTF-8&quot;) |&gt;
+  mutate(date = as.Date(date),
+         commune = sub(&quot;Trois-Rivieres&quot;, &quot;Trois-Rivières&quot;, tools::toTitleCase(tolower(commune))),
+         commune = reorder(commune, commune, length))
+
+resume &lt;- d |&gt; count(commune, name = &quot;nb&quot;) |&gt; arrange(desc(nb))
+print(resume)
+
+g &lt;- ggplot(d, aes(date, commune)) +
+  geom_vline(xintercept = as.Date(paste0(2016:2027, &quot;-01-01&quot;)),
+             colour = &quot;#eadcd8&quot;, linewidth = 0.4) +
+  geom_point(aes(size = valeur), colour = &quot;#c8406e&quot;, alpha = 0.85,
+             stroke = 0.8, fill = &quot;#c8406e&quot;, shape = 21) +
+  geom_text(data = d |&gt; filter(valeur &gt;= 0.5),
+            aes(label = paste0(format(valeur, decimal.mark = &quot;,&quot;), &quot; µg/L · &quot;, format(date, &quot;%m/%Y&quot;))),
+            nudge_y = 0.36, size = 3.4, colour = &quot;#666666&quot;) +
+  scale_size_area(max_size = 11, limits = c(0, 1.2), breaks = c(0.1, 0.3, 0.6, 1.2),
+                  labels = function(x) format(x, decimal.mark = &quot;,&quot;),
+                  name = &quot;Concentration (µg/L)&quot;) +
+  scale_x_date(limits = as.Date(c(&quot;2015-11-15&quot;, &quot;2027-01-01&quot;)), expand = expansion(add = 10),
+               breaks = as.Date(paste0(2016:2026, &quot;-07-01&quot;)), date_labels = &quot;%Y&quot;) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_family = &quot;Inter&quot;, base_size = 12) +
+  theme(panel.grid = element_blank(),
+        axis.text = element_text(colour = &quot;#666666&quot;),
+        axis.text.y = element_text(colour = &quot;#191919&quot;, size = 12),
+        legend.position = &quot;bottom&quot;,
+        legend.title = element_text(colour = &quot;#666666&quot;, size = 10),
+        plot.background = element_rect(fill = &quot;white&quot;, colour = NA))
+
+ggsave(&quot;charts/p1_frise.svg&quot;, g, width = 8.4, height = 3.4)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>               commune nb
+1            Gourbeyre 10
+2       Trois-Rivières  8
+3 Capesterre-Belle-Eau  7
+4           Vieux-Fort  2</code></pre></div></details></div></section>
+<section class="band" id="conclusion"><div class="wrap"><details class="sec" open><summary><h2>Conclusion</h2></summary><p class="concl">L'eau du robinet respecte la limite dans 97 % des analyses (11 analyses anciennes ne permettent pas de conclure). Les dépassements sont rares, mais ils reviennent toujours dans les 4 mêmes communes du sud de la Basse-Terre, et le pic le plus élevé date de fin 2024.</p>
+<p>Aucun dépassement n'a été mesuré depuis janvier 2025. Il est trop tôt pour parler d'amélioration durable : 2019 et 2023 n'avaient aussi qu'un seul dépassement, suivi d'années plus élevées. Pour un habitant de Gourbeyre ou de Trois-Rivières, l'information utile est le suivi analyse par analyse, pas la moyenne annuelle.</p>
+<p class="note"><b>Note sur les seuils de laboratoire.</b> Le seuil de quantification n'est pas le même pour toutes les analyses, et les données ne disent pas pourquoi (changement de laboratoire ou de méthode, échantillon difficile à mesurer…). Quand ce seuil dépasse la limite de 0,1 µg/L, on ne peut pas conclure : ces 11 analyses, dont 8 en 2017, restent une zone d'incertitude dans le bilan.</p>
+<h3>Pour aller plus loin : analyser par réseau plutôt que par commune</h3>
+<p>Une commune est un territoire administratif ; un réseau de distribution est un ensemble de canalisations alimenté par la même eau, venant d'une même usine ou d'un même captage. Les deux ne se superposent pas : Gourbeyre compte plusieurs réseaux, et le réseau « Vernou » dessert à la fois Baie-Mahault et Petit-Bourg. Une analyse réseau par réseau aurait permis de savoir précisément quelle eau est touchée, de remonter vers l'usine ou le captage en cause, et d'identifier les foyers concernés au sein d'une même commune. C'est la piste à suivre pour un usage opérationnel, par exemple pour un distributeur d'eau ou l'ARS.</p>
+<p class="note"><b>Attention à l'ordre des étapes.</b> Un même prélèvement peut couvrir plusieurs réseaux : il apparaît sur une seule ligne, avec plusieurs noms de réseaux dans la même case. Pour analyser par réseau, il faudrait « éclater » cette case en une ligne par réseau ; le même code de prélèvement apparaîtrait alors plusieurs fois, et ce serait normal. Il faut donc supprimer les vrais doublons (le même prélèvement analysé deux fois) avant d'éclater les réseaux, sinon on ne peut plus distinguer les deux situations.</p>
+<h3>Limites</h3><ul>
+<li>La commune indiquée est celle où l'eau a été prélevée, au robinet. Mais l'eau peut venir d'une usine de traitement située dans une autre commune, qui alimente plusieurs communes à la fois. Un dépassement « à Gourbeyre » signifie donc que l'eau distribuée à Gourbeyre dépassait la limite, pas forcément que la pollution vient de Gourbeyre.</li>
+<li>Seule l'eau distribuée est étudiée ici, pas l'exposition par l'alimentation ou les sols.</li>
+<li>Les bilans publiés par l'ARS peuvent compter différemment (autres molécules, eaux brutes) : les chiffres ne sont pas directement comparables.</li></ul></details></div></section>
+<footer class="band"><div class="wrap next">
+<a class="btn ghost" style="color:#fff" href="index.html#projets">← Tous les projets</a>
+<a class="btn" href="entreprises.html">Projet suivant : les entreprises encore actives 5 ans après →</a>
+</div></footer>
+<script>
+{const secs=[...document.querySelectorAll('details.sec')];
+document.getElementById('toutouvrir').addEventListener('click',()=>secs.forEach(d=>d.open=true));
+document.getElementById('toutfermer').addEventListener('click',()=>secs.forEach(d=>d.open=false));
+const ouvrir=()=>{const t=location.hash&&document.querySelector(location.hash);const d=t&&t.querySelector('details.sec');if(d)d.open=true};
+addEventListener('hashchange',ouvrir);ouvrir();
+document.querySelectorAll('nav.scroll a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href')+' details.sec');if(d)d.open=true}));}
+{document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+const t=document.getElementById(b.dataset.copy).innerText;
+try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch(e){b.textContent='Copie impossible'}
+setTimeout(()=>b.textContent='Copier',1800)}))}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outil de tri PHRONESIS</title>
+<meta name="claude:search" content="Projet de mission en entreprise : un outil Python d'inventaire, de détection des doublons et de rangement automatique de fichiers, avec validation humaine et interface sans code, fonctionnant sous Windows et Linux. Page de cas d'étude avec contexte, contraintes, étapes de l'outil, choix techniques, documentation et résultats.">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{background:var(--sea);color:#fff}
+.phero .theme{color:#ffd0dd;font-weight:600;margin-bottom:12px}
+.phero p.lead{color:#ffe8ee;font-size:clamp(17px,1.6vw,19px)}
+.phero .fig b{color:#ffd0dd}.phero .fig span{color:#ffe8ee}
+.phero .tags li{background:#ffffff14;color:#fff;border-color:#ffffff30}
+section.band{border-top:1px solid var(--line)}
+section h2{margin-bottom:.6em}
+.todo{background:#fff1c9;color:#5a3d00;border:1.5px dashed #c99a00;border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.concl{font:600 clamp(19px,2vw,22px)/1.4 Inter,sans-serif;max-width:60ch}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="name" href="index.html">Yona Boullah</a>
+<a href="index.html#projets">Projets</a><a href="index.html#outils">Outils</a><a href="index.html#contact">Contact</a></div></nav>
+
+<header class="band phero"><div class="wrap">
+<div class="theme">Projet 4 · Automatisation · mission en entreprise</div>
+<h1>Comment remettre de l'ordre dans des années de fichiers éparpillés, sans perdre le contrôle ?</h1>
+<p class="lead">Pendant une mission de data analyst en télétravail chez PHRONESIS, une agence de l'économie sociale et solidaire en Guyane, j'ai conçu un outil Python qui inventorie, analyse et range automatiquement les fichiers de l'agence, tout en laissant l'humain valider chaque décision délicate.</p>
+<ul class="tags"><li>Python</li><li>CSV</li><li>Excel</li><li>Interface graphique</li><li>Windows et Linux</li><li>Documentation</li><li>FitSM</li></ul>
+<div class="figs">
+ <div class="fig"><b style="color:#ffe27a">[X]</b><span>fichiers inventoriés dans le registre des sources</span></div>
+ <div class="fig"><b style="color:#ffe27a">[X]</b><span>doublons et versions multiples détectés</span></div>
+ <div class="fig"><b style="color:#ffe27a">[X]</b><span>fichiers rangés dans la nouvelle structure</span></div>
+ <div class="fig"><b>12</b><span>versions successives pour certains scripts : un vrai travail itératif</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sommaire"><a href="#contexte">Contexte</a><a href="#outil">L'outil</a><a href="#choix">Choix techniques</a><a href="#visuels">Visuels</a><a href="#doc">Documentation</a><a href="#resultats">Résultats</a></nav>
+
+<section class="band" id="contexte"><div class="wrap grid2">
+<div><h2>Le problème</h2>
+<p>Les fichiers de l'agence s'étaient accumulés pendant des années sur l'ordinateur du dirigeant : dossiers dispersés, doublons, plusieurs versions d'un même document et noms de fichiers hétérogènes. Retrouver la bonne version d'un document devenait long, et aucune analyse fiable n'était possible sans d'abord savoir ce qui existait.</p>
+<p><b>Objectif :</b> obtenir un inventaire complet et fiable des fichiers, puis les ranger dans une structure standardisée, sans rien perdre et sans erreur de tri.</p></div>
+<div><h2>Les contraintes</h2>
+<ul>
+<li><b>Politique « sans GAFAM »</b> : uniquement des outils libres ou européens.</li>
+<li><b>Deux systèmes</b> : le dirigeant travaille sous Linux, moi sous Windows. Chaque script devait fonctionner sur les deux.</li>
+<li><b>Des utilisateurs qui ne codent pas</b> : l'outil devait se lancer et s'utiliser sans toucher au code.</li>
+<li><b>Confidentialité</b> : aucune donnée de l'agence n'est montrée ici, seulement la méthode et les outils.</li>
+</ul></div>
+</div></section>
+
+<style>
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:10px}
+.pipe div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pipe b{display:block;font:700 17px Archivo,sans-serif;color:var(--blue);margin-bottom:4px}
+.pipe i{font-style:normal;font:800 28px/1 Archivo,sans-serif;color:var(--terra);display:block;margin-bottom:8px}
+.pipe p{margin:0;font-size:15px}
+.pipe .h{background:#fff3c9;border-color:#e8c766;color:#3b2a00}
+.pipe .h b{color:#8a5a00}
+</style>
+<section class="band" id="outil"><div class="wrap">
+<h2>Ce que fait l'outil, étape par étape</h2>
+<p class="mute">L'outil propose, l'humain valide. Les étapes surlignées en jaune sont celles où une personne garde la main.</p>
+<div class="pipe">
+<div><i>1</i><b>Inventaire</b><p>Le script parcourt toute l'arborescence et crée un <strong>registre des sources</strong> : un tableau unique de tous les fichiers, avec nom, emplacement, format, taille, date de modification et une date de création retrouvée dans le contenu du fichier lui-même.</p></div>
+<div><i>2</i><b>Détection</b><p>Il repère les doublons, les différentes versions d'un même fichier et les contenus potentiellement sensibles.</p></div>
+<div><i>3</i><b>Deux sorties</b><p>Un registre brut en CSV, et un registre Excel avec des listes déroulantes, pour valider ou corriger les propositions sans pouvoir saisir n'importe quoi.</p></div>
+<div class="h"><i>4</i><b>Validation humaine</b><p>Une interface fait passer en revue les cas douteux (doublons, versions) et enregistre la décision prise pour chacun. On peut s'arrêter et reprendre là où on en était.</p></div>
+<div><i>5</i><b>Registre final</b><p>Un tableau final propre, accompagné d'une fiche de synthèse qui résume l'inventaire.</p></div>
+<div><i>6</i><b>Rangement</b><p>Un outil déplace ensuite les fichiers dans une structure de dossiers standardisée, à partir des décisions validées.</p></div>
+<div class="h"><i>7</i><b>Lancement sans code</b><p>Un lanceur avec interface graphique, aux couleurs de l'agence, qui s'ouvre d'un double-clic : fichier .bat sous Windows, .sh sous Linux.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="choix"><div class="wrap">
+<h2>Mes choix techniques, et pourquoi</h2>
+<div class="grid2">
+<div><h3>L'humain garde la main</h3><p>Supprimer ou déplacer un mauvais fichier peut coûter cher. L'outil ne décide donc jamais seul pour les cas ambigus : il propose, et une personne valide. Les listes déroulantes du registre Excel empêchent les erreurs de saisie.</p></div>
+<div><h3>Une date de création fiable</h3><p>La date système d'un fichier change quand on le copie. Pour savoir de quand date vraiment un document, le script va chercher l'information dans le contenu du fichier lui-même.</p></div>
+<div><h3>Windows et Linux</h3><p>Chemins de fichiers, encodages et lanceurs diffèrent d'un système à l'autre. J'ai écrit et testé les scripts pour qu'ils donnent le même résultat sur les deux, avec un lanceur pour chacun.</p></div>
+<div><h3>Un travail itératif</h3><p>Chaque test sur un plus gros volume de fichiers faisait apparaître de nouveaux cas particuliers. Certains scripts sont allés jusqu'à 12 versions successives, chacune documentée dans le cahier de bord.</p></div>
+</div>
+</div></section>
+
+<style>
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.shot{border:2px dashed #e8c766;background:#fffaf0;border-radius:12px;min-height:200px;display:grid;place-items:center;text-align:center;padding:20px;color:#5a3d00}
+.shot b{display:block;margin-bottom:4px}
+</style>
+<section class="band" id="visuels"><div class="wrap">
+<h2>Aperçu de l'outil</h2>
+<p class="mute">Captures réalisées sur un dossier de faux fichiers de test : aucune donnée de l'agence n'apparaît.</p>
+<div class="shots">
+<div class="shot"><div><b>Capture à ajouter</b>Le lanceur, avec son interface graphique</div></div>
+<div class="shot"><div><b>Capture à ajouter</b>L'interface de validation des doublons et des versions</div></div>
+<div class="shot"><div><b>Capture à ajouter</b>Les colonnes du registre Excel et ses listes déroulantes</div></div>
+<div class="shot"><div><b>Extrait de code à ajouter</b>La détection des doublons, ou la lecture de la date de création</div></div>
+</div>
+</div></section>
+
+<section class="band" id="doc"><div class="wrap">
+<h2>Documentation livrée</h2>
+<div class="grid2">
+<ul>
+<li><b>Mode d'emploi</b> pour les non-codeurs.</li>
+<li><b>Explication technique</b> de tout ce que fait l'outil.</li>
+<li><b>Cahier de bord</b> de la mission : problèmes rencontrés et solutions apportées.</li>
+</ul>
+<ul>
+<li><b>Premier jet d'un document FitSM</b> : l'organisation du système d'information de l'agence.</li>
+<li><b>Rapport de fin de mission</b>, présenté en visioconférence au dirigeant.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="resultats"><div class="wrap">
+<h2>Résultats</h2>
+<p class="concl">L'agence dispose d'un inventaire complet de ses fichiers (<span class="todo">[X fichiers]</span>), de <span class="todo">[X]</span> doublons et versions identifiés, et d'une structure de dossiers standardisée, obtenus en quelques clics là où un tri à la main aurait pris des jours.</p>
+<p>La restitution au dirigeant s'est très bien passée.</p>
+<h3>Ce que ce projet montre</h3>
+<ul>
+<li>Auditer des données réelles, désordonnées, avant toute analyse.</li>
+<li>Automatiser un traitement répétitif en Python, de façon fiable et réutilisable.</li>
+<li>Concevoir pour des utilisateurs qui ne codent pas, avec une validation humaine.</li>
+<li>Documenter et transmettre son travail.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap next">
+<a class="btn ghost" style="color:#fff" href="index.html#projets">← Tous les projets</a>
+<a class="btn" href="chlordecone.html">Projet suivant : le chlordécone dans l'eau du robinet →</a>
+</div></footer>
+</body>
+</html>

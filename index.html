@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yona Boullah – Data analyst</title>
+<meta name="claude:search" content="Portfolio de data analyst de Yona Boullah. Projets détaillés sur des données publiques : le chlordécone dans l'eau du robinet, la création et la survie des entreprises en Guadeloupe, les compétences demandées dans les offres de data analyst et un outil Python de tri automatique de fichiers. Site personnel aux tons framboise et coucher de soleil, avec graphiques, code Python, R et SQL.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="name" href="index.html">Yona Boullah</a>
+  <a href="#projets">Projets</a><a href="#outils">Outils</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 40px;align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#ffe8ee}
+.hero .role{font:600 17px Inter,sans-serif;color:#ffd0dd;margin-bottom:14px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 clamp(24px,4vw,56px)}
+.hero svg{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg{margin-top:-10px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="role">Data analyst</div>
+      <h1>Je transforme les données en réponses claires</h1>
+      <p class="lead">Ingénieure en génie biologique, je me suis spécialisée en analyse de données. Je mène mes projets de bout en bout : cadrage de la question, collecte des données, nettoyage, analyse statistique, puis restitution sous forme de graphiques et de recommandations utiles à la décision.</p>
+      <div class="cta"><a class="btn" href="#projets">Voir les projets</a><a class="btn ghost" href="cv.html">Voir mon CV</a><a class="btn ghost" href="#contact">Me contacter</a></div>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration : soleil sur la mer des Caraïbes, des mornes à l'horizon et des vagues dessinées comme des courbes de données">
+      <defs>
+        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a82a55"/><stop offset="1" stop-color="#cf5a72"/></linearGradient>
+        <linearGradient id="mer1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9745c"/><stop offset="1" stop-color="#b5633a"/></linearGradient>
+        <linearGradient id="mer2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a493"/><stop offset="1" stop-color="#d77f6c"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#ffd3b8" stop-opacity=".6"/><stop offset="1" stop-color="#f2a493" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#ciel)"/>
+      <g stroke="#ffffff" stroke-opacity=".07">
+        <path d="M0 80H640M0 140H640M0 200H640"/><path d="M80 0V230M200 0V230M320 0V230M440 0V230M560 0V230"/>
+      </g>
+      <circle cx="470" cy="150" r="120" fill="url(#halo)"/>
+      <circle cx="470" cy="150" r="54" fill="#ffc2a8"/>
+      <path d="M432 132a54 54 0 0 1 60-34" fill="none" stroke="#fff0e8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <!-- mornes au loin -->
+      <path d="M0 232 C60 196 95 170 140 178 C175 184 195 150 238 140 C280 130 300 176 340 190 C380 204 420 214 470 222 C540 232 600 226 640 230 V260 H0Z" fill="#8f2449"/>
+      <path d="M0 246 C70 230 120 214 170 222 C210 228 240 210 280 214 C320 218 360 236 640 244 V270 H0Z" fill="#9c3355"/>
+      <!-- mer : vagues en courbes de données -->
+      <path d="M0 262 C50 254 90 268 140 260 S230 250 280 262 S380 272 430 258 S540 250 640 262 V420 H0Z" fill="url(#mer1)"/>
+      <path d="M0 300 L60 288 L120 296 L180 276 L240 290 L300 270 L360 284 L420 262 L480 280 L540 258 L600 272 L640 262 V420 H0Z" fill="url(#mer2)" opacity=".95"/>
+      <path d="M0 300 L60 288 L120 296 L180 276 L240 290 L300 270 L360 284 L420 262 L480 280 L540 258 L600 272 L640 262" fill="none" stroke="#fff3ee" stroke-width="2.2" stroke-linejoin="round"/>
+      <g fill="#b8325f" stroke="#fff3ee" stroke-width="2.2">
+        <circle cx="180" cy="276" r="5"/><circle cx="300" cy="270" r="5"/><circle cx="420" cy="262" r="5"/><circle cx="540" cy="258" r="6.5" fill="#ffc2a8"/>
+      </g>
+      <path d="M0 350 C80 336 140 360 220 346 S360 330 440 346 S560 362 640 344 V420 H0Z" fill="#8a3f22" opacity=".85"/>
+      <g fill="#ffffff" opacity=".9">
+        <rect x="70" y="372" width="34" height="48" rx="3"/><rect x="114" y="352" width="34" height="68" rx="3"/><rect x="158" y="382" width="34" height="38" rx="3"/><rect x="202" y="362" width="34" height="58" rx="3" fill="#f2a493"/>
+      </g>
+      <path d="M560 300 l14 -6 l14 6" fill="none" stroke="#fff3ee" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path d="M520 326 l12 -5 l12 5" fill="none" stroke="#fff3ee" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.proj .k{font:800 clamp(40px,5vw,60px)/1 Archivo,sans-serif;color:var(--terra);margin-bottom:6px}
+.proj .klab{font-size:15px;color:var(--mute);margin-bottom:18px}
+.proj .theme{font-weight:600;color:var(--blue);font-size:15px;margin-bottom:8px}
+.proj .chart{margin:0}
+.badge-ia{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute);font:600 12px Inter,sans-serif;vertical-align:middle}
+.proj .act{margin-top:20px}
+@media(max-width:820px){.proj{grid-template-columns:1fr}}
+.flow{display:grid;gap:10px;color:#2a1a1e}
+.flow div{background:#fbf3f1;border-radius:10px;padding:12px 16px;position:relative}
+.flow div:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-17px;color:#b8325f;font-weight:700}
+.flow b{display:block;color:#b8325f}.flow span{font-size:14px;color:#6b5a5e}
+</style>
+<section class="band" id="projets">
+  <div class="wrap">
+    <h2>Mes projets d'analyse de données</h2>
+    <p class="mute">Santé et environnement, économie, marché de l'emploi, automatisation : des sujets qui croisent ma formation scientifique et mon métier. Chaque projet est mené de la collecte jusqu'à la conclusion, et le code complet est fourni dans sa page.</p>
+    <div id="liste"></div>
+    <article class="proj" id="p4">
+      <div>
+        <div class="theme">Automatisation · mission en entreprise</div>
+        <h3 style="font-size:clamp(24px,2.6vw,30px)">Comment remettre de l'ordre dans des années de fichiers éparpillés ?</h3>
+        <div class="k">1 outil</div><div class="klab">d'inventaire et de tri automatique, utilisable sans écrire de code</div>
+        <p>Chez PHRONESIS, une agence de l'économie sociale et solidaire en Guyane, les données étaient dispersées sur l'ordinateur du dirigeant. J'ai audité les fichiers, construit en Python un registre des sources qui les inventorie, puis un outil qui les range selon une structure standardisée. Il fonctionne sous Windows et Linux, avec une interface sans code et un mode d'emploi.</p>
+        <ul class="tags"><li>Python</li><li>Automatisation</li><li>Audit de données</li><li>Documentation</li><li>FitSM</li></ul>
+        <div class="act"><span class="btn" aria-disabled="true" style="cursor:default">Voir le projet</span></div>
+      </div>
+      <div class="chart" aria-label="Schéma : fichiers éparpillés, inventaire Python, registre des sources, rangement automatique" role="img">
+        <div class="flow">
+          <div><b>Fichiers éparpillés</b><span>Dossiers, doublons, noms hétérogènes</span></div>
+          <div><b>Inventaire Python</b><span>Parcours de l'arborescence, métadonnées</span></div>
+          <div><b>Registre des sources</b><span>Un tableau unique de tous les fichiers</span></div>
+          <div><b>Rangement automatique</b><span>Structure standardisée, interface sans code</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 40px;margin-top:20px}
+.tool h3{margin-bottom:4px}.tool p{font-size:15px;color:var(--mute);margin:0}
+.ia{margin-top:34px;background:var(--soft);border-radius:14px;padding:20px 24px}
+.ia p{margin:0}
+</style>
+<section class="band" id="outils" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Mes outils, et ce que j'en fais</h2>
+    <div class="tools" id="tools"></div>
+    <div class="ia" style="background:var(--bg)"><p><b>Je travaille avec l'IA comme assistant de code.</b> Je définis la question, la méthode et les règles de nettoyage ; l'IA m'aide à écrire et déboguer le code ; je relis, j'exécute et je vérifie chaque chiffre avant de le publier. Sur des données sensibles (santé, données personnelles), les données ne sont jamais transmises à un outil d'IA : il m'aide sur le code, pas sur les données.</p></div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;gap:18px;margin-top:10px;max-width:820px}
+.tl div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 20px}
+.tl b{font-weight:600}.tl span{color:var(--mute);font-size:15px}
+@media(max-width:560px){.tl div{grid-template-columns:1fr}}
+</style>
+<section class="band" id="parcours">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <div class="tl">
+      <div><span>Data analyst</span><p><b>PHRONESIS</b> (agence ESS, Guyane), en télétravail : audit et nettoyage de données, organisation des fichiers selon une structure standardisée, scripts Python, tableaux de bord et documentation.</p></div>
+      <div><span>Certification</span><p><b>Google Data Analytics</b> : SQL, tableurs, R, Tableau, démarche d'analyse.</p></div>
+      <div><span>Co-gérante</span><p><b>Roro Primeur</b>, commerce de fruits et légumes (Anse-Bertrand) : achats et négociation avec les fournisseurs, gestion des stocks, caisse, relation client, livraisons et prospection.</p></div>
+      <div><span>Commerciale</span><p><b>Fitness Park</b> (Le Moule) : vente d'abonnements, accueil, fidélisation, relances et gestion des clients mécontents, avec en moyenne 110 abonnements supplémentaires par mois.</p></div>
+      <div><span>Ingénieure</span><p><b>Génie biologique, UTC</b> (Université de technologie de Compiègne), avec un échange universitaire au Brésil.</p></div>
+      <div><span>Stages R&amp;D</span><p><b>CIRAD</b> (qualité nutritionnelle des bananes plantains : protocoles, statistiques avec R, visualisations) et <b>Promedic Caraïbes</b> (dispositifs d'autonomie pour personnes en situation de handicap).</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap grid2">
+    <div>
+      <h2 style="color:#fff">Travaillons ensemble</h2>
+      <p>Disponible tout de suite pour un poste de data analyst, sur site ou en télétravail, en France comme à l'étranger.</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">E-mail :</b> <a href="mailto:yona.boullah@gmail.com">yona.boullah@gmail.com</a></p>
+      <p><b style="color:#fff">CV :</b> <a href="cv.html">voir le CV</a></p>
+      <p><b style="color:#fff">GitHub :</b> adresse à venir</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const projets=[
+ {url:"chlordecone.html",theme:"Santé · environnement · Guadeloupe",titre:"L'eau du robinet en Guadeloupe dépasse-t-elle la limite de chlordécone ?",k:"27",klab:"dépassements de la limite sur 1 279 analyses (2016–2026)",
+  phrase:"Seulement 2 % des analyses dépassent la limite, mais toutes viennent de 4 communes du sud de la Basse-Terre : Gourbeyre, Trois-Rivières, Capesterre-Belle-Eau et Vieux-Fort.",
+  ia:true,outils:["API Hub'eau","Python · pandas","R · ggplot2","matplotlib","Tableau Public"],img:"charts/p1_frise.svg",alt:"Frise des 27 dépassements par commune entre 2016 et 2026"},
+ {url:"entreprises.html",theme:"Économie · Guadeloupe",titre:"Quelles entreprises créées en Guadeloupe sont encore actives 5 ans après ?",k:"78 %",klab:"des entreprises créées sont encore actives 5 ans après (France hexagonale : 67 %)",
+  phrase:"87 210 entreprises créées de 2010 à 2025. Le statut compte autant que l'activité : 92 % des sociétés tiennent 5 ans, contre 65 % des entrepreneurs individuels. La location et l'agriculture durent le plus ; la vente sur les marchés passe sous 50 %.",
+  outils:["Base Sirene (INSEE)","API Huwise","Excel","Python","SQL · DuckDB","R · ggplot2"],img:"charts/p2_survie.svg",alt:"Courbes de survie des entreprises en Guadeloupe, Martinique et France hexagonale : ensemble, entrepreneurs individuels et sociétés"},
+ {url:"emploi.html",pret:false,theme:"Marché de l'emploi · data analyst",titre:"Quelles compétences les recruteurs attendent-ils d'un data analyst ?",k:"64 %",klab:"des 422 offres de data analyst demandent SQL",
+  phrase:"SQL puis Power BI dominent largement ; Python n'apparaît que dans 30 % des offres. 28 % des offres acceptent les débutants, pour un salaire médian affiché de 45 000 € brut par an.",
+  outils:["France Travail","Python · regex","SQL · DuckDB","R · ggplot2"],img:"charts/p3_outils.svg",alt:"Part des offres qui citent chaque outil"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("liste").innerHTML=projets.map(p=>`
+ <article class="proj">
+  <div>
+   <div class="theme">${esc(p.theme)}${p.ia?'<span class="badge-ia">Code écrit avec l\'aide de l\'IA</span>':''}</div>
+   <h3 style="font-size:clamp(24px,2.6vw,30px)">${esc(p.titre)}</h3>
+   <div class="k">${esc(p.k)}</div><div class="klab">${esc(p.klab)}</div>
+   <p>${esc(p.phrase)}</p>
+   <ul class="tags">${p.outils.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+   <div class="act">${p.pret===false?'<span class="btn" aria-disabled="true" style="cursor:default">Voir le projet</span>':`<a class="btn" href="${p.url}">Voir le projet</a>`}</div>
+  </div>
+  ${p.pret===false?`<div class="chart"><img src="${p.img}" alt="${esc(p.alt)}"></div>`:`<a class="chart" href="${p.url}" aria-label="Ouvrir le projet ${esc(p.titre)}"><img src="${p.img}" alt="${esc(p.alt)}"></a>`}
+ </article>`).join("");
+const tools=[
+ ["Python","Collecte par API, nettoyage avec pandas, expressions régulières, graphiques matplotlib."],
+ ["SQL","Requêtes d'agrégation, fenêtres et filtres avec DuckDB ; agrégation côté serveur (ODSQL)."],
+ ["R","Visualisations ggplot2 (frises, courbes de survie, comparaisons) et statistiques."],
+ ["Excel","Tableaux croisés, contrôles de cohérence, mise en forme des livrables."],
+ ["Tableau Public","Tableaux de bord interactifs : indicateurs clés, cartes, filtres et courbes dans le temps, publiés en ligne."],
+ ["Power BI","Tableaux de bord pour suivre des indicateurs dans le temps."],
+ ["Données publiques","Hub'eau, Sirene, France Travail, data.gouv : je sais trouver la donnée et en lire les limites."]
+];
+document.getElementById("tools").innerHTML=tools.map(t=>`<div class="tool"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

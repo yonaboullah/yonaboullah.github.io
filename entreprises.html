@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entreprises en Guadeloupe</title>
+<meta name="claude:search" content="Projet d&#x27;analyse de données sur la création et la survie des entreprises en Guadeloupe depuis 2010, à partir de la base Sirene de l&#x27;INSEE. Page de cas d&#x27;étude avec courbes de survie, comparaison avec la Martinique et la France hexagonale, code Python, SQL et R.">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{background:var(--sea);color:#fff}
+.phero .theme{color:#ffd0dd;font-weight:600;margin-bottom:12px}
+.phero p.lead{color:#ffe8ee;font-size:clamp(17px,1.6vw,19px)}
+.phero .fig b{color:#ffd0dd}.phero .fig span{color:#ffe8ee}
+.phero .tags li{background:#ffffff14;color:#fff;border-color:#ffffff30}
+section.band{border-top:1px solid var(--line);padding-block:clamp(20px,3vw,40px)}
+section h2{margin-bottom:.6em}
+.codeblk{margin:8px 0 34px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:48px;color:var(--ink)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h2{margin:0}
+details.sec[open]>summary{margin-bottom:.8em}
+.sombar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.sombar .scroll{padding:0;border:0;flex:1 1 auto}
+.plier{display:flex;gap:8px;flex:none}
+.plier button{font:inherit;font-size:14px;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.plier button:hover{border-color:var(--sun)}
+.lecture{background:var(--soft);border-radius:10px;padding:12px 16px;margin:-14px 0 30px;font-size:15.5px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--blue);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.concl{font:600 clamp(19px,2vw,22px)/1.4 Inter,sans-serif;max-width:60ch}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="name" href="index.html">Yona Boullah</a>
+<a href="index.html#projets">Projets</a><a href="index.html#outils">Outils</a><a href="index.html#contact">Contact</a></div></nav>
+<header class="band phero"><div class="wrap">
+<div class="theme">Projet 2 · Économie</div>
+<h1>En Guadeloupe, près de 8 entreprises sur 10 sont encore actives 5 ans après leur création, mais toutes les activités ne se valent pas</h1>
+<p class="lead">J'ai analysé les 87 210 entreprises créées en Guadeloupe entre 2010 et 2025, à partir de la base Sirene de l'INSEE, pour savoir lesquelles sont encore actives 5 ans après leur création, selon leur activité et leur statut.</p>
+<ul class="tags"><li>Base Sirene (INSEE)</li><li>API Huwise</li><li>Excel (tableau croisé dynamique)</li><li>Python</li><li>pandas</li><li>SQL</li><li>DuckDB</li><li>R</li><li>ggplot2</li></ul>
+<p style="color:#ffe8ee;font-weight:600;margin:28px 0 -6px">Selon la base Sirene de l'INSEE :</p>
+<div class="figs"><div class="fig"><b>78 %</b><span>des entreprises encore actives 5 ans après leur création (France hexagonale : 67 %)</span></div><div class="fig"><b>92 %</b><span>des sociétés encore actives après 5 ans, contre 65 % des entrepreneurs individuels</span></div><div class="fig"><b>48 %</b><span>seulement pour les services auxiliaires des transports, contre 98 % pour la location de machines</span></div><div class="fig"><b>8 130</b><span>créations en 2025, contre 5 116 en 2010 (+59 %)</span></div></div>
+</div></header>
+<div class="sombar"><nav class="scroll" aria-label="Sommaire"><a href="#objectif">Objectif</a><a href="#donnees">Données</a><a href="#methode">Méthode</a><a href="#resultats">Résultats</a><a href="#code">Code</a><a href="#conclusion">Conclusion</a></nav><div class="plier"><button type="button" id="toutouvrir">Tout déplier</button><button type="button" id="toutfermer">Tout replier</button></div></div>
+<section class="band" id="objectif"><div class="wrap"><details class="sec" open><summary><h2>Objectif</h2></summary><p>En Guadeloupe, l'envie d'entreprendre est forte : beaucoup de projets voient le jour chaque année. Avant de se lancer, une question simple mérite des chiffres : <b>quels types d'entreprises se créent, et lesquels sont encore là quelques années plus tard ?</b></p>
+<p>Le répertoire officiel des entreprises, tenu par l'INSEE, enregistre chaque création et chaque fermeture. Il permet donc de suivre une génération d'entreprises dans le temps et de mesurer combien sont encore actives après 1, 2… 5 ans.</p>
+<p><b>Questions :</b> combien d'entreprises se créent chaque année en Guadeloupe, et sous quel statut ? Quelle part est encore active 5 ans après sa création, comparée à la Martinique et à la France hexagonale ? Quelles activités tiennent le mieux, et lesquelles sont les plus fragiles ?</p>
+<div class="note" style="margin-top:18px"><p style="margin:0 0 8px"><b>En bref</b></p><ul style="margin:0"><li><b>Combien se créent ?</b> Les créations ont plus que doublé, de 3 856 en 2014 à 8 130 en 2025, portées par les entrepreneurs individuels (57 % des créations en 2025).</li><li><b>Combien tiennent 5 ans ?</b> 78 % en Guadeloupe, contre 84 % en Martinique et 67 % dans l'Hexagone. Mais le statut change tout : 92 % des sociétés, contre 65 % des entrepreneurs individuels.</li><li><b>Quelles activités ?</b> La location de matériel ou de biens et l'agriculture tiennent le mieux (plus de 93 %). La vente sur les marchés et les services auxiliaires des transports perdent plus d'une entreprise sur deux.</li></ul></div></details></div></section>
+<section class="band" id="donnees"><div class="wrap"><details class="sec"><summary><h2>Données</h2></summary><p>Pour répondre à la question, il me fallait la liste officielle des entreprises, avec leur date de création et, le cas échéant, leur date de fermeture. Voici d'où viennent ces données, ce qu'elles contiennent et ce que j'y ai remarqué.</p>
+<style>.etape{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 18px;margin:30px 0}.etape>b{font:800 30px/1 Archivo,sans-serif;color:var(--terra)}.etape h3{margin-bottom:.4em}.tbl{overflow-x:auto;margin:12px 0}.tbl table{font-size:14px;min-width:640px}details.cols summary,details.code summary{margin-top:6px}</style>
+
+<div class="etape"><b>1</b><div><h3>Trouver la bonne source</h3>
+<p>La base <b>Sirene</b> est le répertoire officiel des entreprises françaises, géré par l'INSEE. La base est publique. Je l'ai interrogée via <a href="https://public.opendatasoft.com/explore/dataset/economicref-france-sirene-v3/">Huwise</a> (anciennement Opendatasoft), qui la diffuse avec une <b>API</b> permettant de filtrer et de regrouper les données directement sur le serveur.</p>
+<p>Comment la base est remplie :</p>
+<ol><li><b>Création</b> : quand une entreprise est immatriculée, l'INSEE lui attribue un numéro SIREN et enregistre sa date de création, son statut juridique et son activité principale.</li>
+<li><b>Vie de l'entreprise</b> : tant que rien n'est déclaré, elle reste « active » dans le répertoire.</li>
+<li><b>Fermeture</b> : quand la cessation est enregistrée, l'état passe à « cessée » et une date de fermeture est renseignée.</li></ol>
+<p>La base mesure donc une existence <b>administrative</b> : une entreprise qui ne fonctionne plus mais n'a jamais déclaré sa cessation apparaît toujours comme active.</p>
+<p>La base est aussi mise à jour en continu : en relançant les scripts à une autre date, on obtient des chiffres légèrement différents.</p>
+<p>L'activité est classée selon la <b>nomenclature NAF</b> (nomenclature d'activités française) : la liste officielle des activités économiques, qui va du général au précis. Elle compte 21 sections (par exemple « Construction »), découpées en 88 divisions, puis en 272 groupes (par exemple « Restaurants et services de restauration mobile » ou « Location de véhicules »), puis en niveaux plus fins. Dans cette étude, j'appelle « secteurs » les sections et « activités » les groupes. Un secteur réunit donc plusieurs activités : le secteur des services administratifs et de soutien, par exemple, comprend aussi bien la location de machines que le nettoyage.</p>
+<details class="note" style="margin-top:14px"><summary>Entreprise, unité légale, établissement : quelle différence ?</summary><p style="margin:8px 0 0">Dans la base Sirene, une <b>unité légale</b> est l'entreprise elle-même, identifiée par son numéro SIREN : c'est elle qui est créée, qui a un statut juridique et qui ferme. Un <b>établissement</b> est un lieu d'activité de cette entreprise (siège, boutique, atelier), identifié par un numéro SIRET. Une entreprise a toujours un siège, et peut avoir d'autres établissements. Comme je m'intéresse à la naissance et à la disparition des entreprises, j'utilise les colonnes de l'<b>unité légale</b> : la date de création de l'établissement peut être différente (une entreprise ancienne peut ouvrir un nouveau local), et un établissement qui ferme ne veut pas dire que l'entreprise disparaît. Seule la commune n'existe que côté établissement, ce qui est une raison de plus de la garder pour un prolongement.</p></details></div></div>
+
+<div class="etape"><b>2</b><div><h3>Choisir les bons filtres</h3>
+<p>La base couvre toute la France et tous les types d'organismes. J'ai retenu quatre filtres, les mêmes pour les trois méthodes d'extraction décrites dans la partie Méthode :</p>
+<ul><li><b>la Guadeloupe</b> (champ <code>codedepartementetablissement</code> = 971) ;</li>
+<li><b>le siège de l'entreprise</b> (<code>etablissementsiege</code> = oui) : la base liste les établissements (une boutique, un atelier…) ; en ne gardant que le siège, chaque entreprise n'est comptée qu'une fois ;</li>
+<li><b>une création entre le 1<sup>er</sup> janvier 2010 et le 31 décembre 2025</b> (<code>datecreationunitelegale</code>, la date de création de l'entreprise elle-même, et non celle de l'établissement) ;</li>
+<li><b>les statuts juridiques retenus</b> (<code>categoriejuridiqueunitelegale</code>) : les entrepreneurs individuels (code 1000, micro-entrepreneurs compris), les sociétés commerciales (codes commençant par 5 : SARL, SAS…) et les sociétés civiles d'exploitation agricole (6597). Les associations, SCI et organismes publics sont exclus : ce ne sont pas des projets d'entreprise au sens où je l'entends ici.</li></ul>
+<details class="note" style="margin-top:14px"><summary>Voir les codes retenus que l'on rencontre en Guadeloupe, et ce qu'ils désignent</summary><p class="mute" style="font-size:14px;margin:8px 0 0">D'après la nomenclature des catégories juridiques de l'INSEE.</p>
+<div class="tbl"><table><thead><tr><th>Code</th><th>Catégorie juridique</th><th>Regroupé dans</th></tr></thead><tbody>
+<tr><td>1000</td><td>Entrepreneur individuel (micro-entrepreneurs compris)</td><td>Entrepreneurs individuels</td></tr>
+<tr><td>5499</td><td>Société à responsabilité limitée (SARL), sans autre indication</td><td>Sociétés</td></tr>
+<tr><td>5710</td><td>Société par actions simplifiée (SAS)</td><td>Sociétés</td></tr>
+<tr><td>5202</td><td>Société en nom collectif</td><td>Sociétés</td></tr>
+<tr><td>5599</td><td>Société anonyme à conseil d'administration</td><td>Sociétés</td></tr>
+<tr><td>5485</td><td>Société d'exercice libéral à responsabilité limitée</td><td>Sociétés</td></tr>
+<tr><td>5785</td><td>Société d'exercice libéral par actions simplifiée</td><td>Sociétés</td></tr>
+<tr><td>5453</td><td>SARL coopérative artisanale</td><td>Sociétés</td></tr>
+<tr><td>5432</td><td>SARL d'intérêt collectif agricole (SICA)</td><td>Sociétés</td></tr>
+<tr><td>6597</td><td>Société civile d'exploitation agricole</td><td>Sociétés</td></tr></tbody></table></div>
+<p class="mute" style="font-size:14px">Tous les codes qui commencent par 5 sont des sociétés commerciales ou assimilées. Les autres codes (associations, sociétés civiles immobilières, organismes publics…) sont écartés.</p></details></div></div>
+
+<div class="etape"><b>3</b><div><h3>Découvrir les données brutes</h3>
+<p>Dans la base, une ligne correspond à un établissement ; avec le filtre « siège », chaque ligne correspond à une entreprise. Le fichier compte 119 colonnes. Pour ma question, j'en utilise 7, toutes côté entreprise (unité légale) :</p>
+<div class="tbl"><table><thead><tr><th>Champ Sirene</th><th>Ce qu'il contient</th></tr></thead><tbody>
+<tr><td><code>siren</code></td><td>Numéro SIREN, l'identifiant de l'entreprise</td></tr>
+<tr><td><code>datecreationunitelegale</code></td><td>Date de création de l'entreprise</td></tr>
+<tr><td><code>datefermetureunitelegale</code></td><td>Date de fermeture (vide si aucune fermeture n'est enregistrée)</td></tr>
+<tr><td><code>etatadministratifunitelegale</code></td><td>État : active ou cessée</td></tr>
+<tr><td><code>categoriejuridiqueunitelegale</code></td><td>Statut juridique, sous forme d'un code à 4 chiffres (voir l'étape 2)</td></tr>
+<tr><td><code>sectionunitelegale</code></td><td>Secteur : une des 21 sections de la NAF</td></tr>
+<tr><td><code>divisionunitelegale</code></td><td>Activité détaillée : un des groupes de la NAF (3<sup>e</sup> niveau). Malgré son nom, ce champ contient les groupes et non les divisions : par exemple, « Location de véhicules » et « Location de machines » y sont séparées, alors qu'elles appartiennent à la même division.</td></tr>
+</tbody></table></div>
+<p class="mute" style="font-size:14px">Le fichier contient aussi la commune et l'effectif : je les garde pour un prolongement (voir la conclusion).</p></div></div>
+
+<div class="etape"><b>4</b><div><h3>Ce que j'ai remarqué en explorant le brut</h3>
+<ul><li><b>Certaines entreprises sont « cessées » mais n'ont pas de date de fermeture.</b> On sait qu'elles ont fermé, mais pas quand : impossible de dire si elles ont tenu 1 an ou 5 ans.</li>
+<li><b>Les noms d'activités sont les libellés officiels de la nomenclature NAF, souvent très longs</b> (par exemple « Action sociale sans hébergement pour personnes âgées et pour personnes handicapées ») : il faut les raccourcir pour présenter les résultats.</li>
+<li><b>Certaines entreprises ont un code d'activité « provisoire »</b> : on ne sait pas encore dans quel secteur les classer.</li>
+<li><b>Les statuts juridiques comptent de nombreux codes</b> : pour comparer, il faut les regrouper en deux familles, entrepreneurs individuels et sociétés.</li>
+<li><b>Les entreprises récentes n'ont pas encore eu 5 ans</b> : une entreprise créée en 2023 ne peut pas encore être « active 5 ans après ». On ne peut donc mesurer la survie à 5 ans que pour les entreprises créées jusqu'en 2020 ; pour les plus récentes, il faudra attendre qu'elles aient 5 ans.</li>
+<li><b>Certaines activités comptent très peu de créations</b> : un pourcentage calculé sur une dizaine d'entreprises change beaucoup au moindre cas, et n'est pas comparable aux autres.</li></ul></div></div>
+
+</details></div></section>
+
+<section class="band" id="methode"><div class="wrap"><details class="sec"><summary><h2>Méthode</h2></summary>
+<div class="etape"><b>1</b><div><h3>Extraire les données : trois méthodes</h3>
+<p>J'ai extrait les données de trois façons : à la main pour la Guadeloupe, étape par étape avec Python pour la Guadeloupe, et en une seule requête pour les trois territoires. Les trois méthodes appliquent les mêmes filtres, ce qui permet de les vérifier les unes par les autres (étape 5).</p>
+<div class="tbl"><table><thead><tr><th></th><th>Méthode 1 · À la main</th><th>Méthode 2 · Étape par étape</th><th>Méthode 3 · En une requête</th></tr></thead><tbody>
+<tr><td><b>Outils</b></td><td>Excel (tableau croisé dynamique)</td><td>Python (requests, pandas)</td><td>Python (requests, pandas), API Huwise</td></tr>
+<tr><td><b>Périmètre</b></td><td>Guadeloupe</td><td>Guadeloupe</td><td>Guadeloupe, Martinique, France hexagonale</td></tr>
+<tr><td><b>Ce que reçoit mon poste</b></td><td>222 293 lignes et 119 colonnes, à trier ensuite</td><td>87 210 lignes (une par entreprise) et 7 colonnes</td><td>De 393 à 11 083 lignes par requête, entreprises déjà comptées</td></tr>
+<tr><td><b>Qui compte les entreprises</b></td><td>Excel, avec moi</td><td>Mon script Python</td><td>Le serveur Huwise</td></tr>
+<tr><td><b>Durée du téléchargement</b></td><td>Environ 1 minute</td><td>13 secondes</td><td>10 à 14 secondes (deux essais)</td></tr>
+</tbody></table></div>
+<p class="mute" style="font-size:14px;margin-top:6px">Durées affichées par les scripts Python (chronomètre intégré) ; elles varient de quelques secondes d'un essai à l'autre. Pour la méthode 1, la durée est celle que j'ai observée à la main.</p>
+<div style="margin-top:18px;display:grid;gap:14px">
+<details class="note" style="margin:0"><summary>Méthode 1 · À la main · Excel</summary>
+<p class="mute" style="font-size:14px;margin:4px 0 0">Périmètre : la Guadeloupe</p>
+<p style="margin:8px 0">Fait entièrement à la main : filtres sur le site, export, tri et tableau croisé dynamique dans Excel.</p>
+<ol style="margin:0"><li>Sur le site public de la base, filtres « Établissement siège : oui » et « Département : Guadeloupe » : 222 293 enregistrements.</li>
+<li>Le site ne permet pas de filtrer sur la date de création de l'entreprise : je télécharge donc tous les enregistrements filtrés en CSV, une ligne par entreprise. Le téléchargement prend environ une minute, et le fichier contient 119 colonnes.</li>
+<li><b>Choix des colonnes.</b> Sur les 119, la plupart ne servent pas à ma question (créations et survie par année et par statut). Je supprime les autres et je garde 5 colonnes, toutes côté entreprise (unité légale) : le SIREN, la date de création, la date de fermeture, l'état (active ou cessée) et la catégorie juridique. Les colonnes sur la commune et l'effectif sont intéressantes mais ne répondent pas à cette question : je les garde pour un prolongement (voir la conclusion).</li>
+<li>Dans Excel, j'ajoute trois colonnes : l'année de création, « catégorie à garder » (oui si le code est 1000, 6597 ou commence par 5, non sinon) et « entrepreneur ou société » (1000 = entrepreneur individuel, tout le reste = société).</li>
+<li>Contrôles de qualité : doublons, valeurs manquantes, cohérence entre l'état et la date de fermeture (bilan à l'étape 2).</li>
+<li>Tableau croisé dynamique : filtres « catégorie à garder = oui » et années 2010 à 2025, nombre d'entreprises (SIREN) par statut.</li></ol><figure style="margin:14px 0 0"><img src="captures/p2_tableau_croise.png" alt="Tableau croisé dynamique Excel : nombre d'entreprises créées de 2010 à 2025 en Guadeloupe, par année et par statut, total 87 210" style="max-width:min(420px,100%);border:1px solid #e8d3dc;border-radius:6px"><figcaption class="mute" style="font-size:14px;margin-top:6px">Le tableau croisé dynamique obtenu dans Excel : 87 210 entreprises, dont 49 379 entrepreneurs individuels et 37 831 sociétés.</figcaption></figure></details>
+<details class="note" style="margin:0"><summary>Méthode 2 · Étape par étape · Python + API</summary>
+<p class="mute" style="font-size:14px;margin:4px 0 0">Périmètre : la Guadeloupe</p>
+<p style="margin:8px 0">Deux scripts Python écrits avec un assistant de code ; j'ai fixé les filtres et les règles, et vérifié les résultats.</p>
+<ol style="margin:0"><li>Le script <code>p2_telecharger_lignes.py</code> interroge l'API avec les mêmes quatre filtres et ne demande que 7 colonnes, toutes côté entreprise : le SIREN, les dates de création et de fermeture, l'état, la catégorie juridique, la section et la division d'activité.</li>
+<li>Le serveur renvoie une ligne par entreprise : 87 210 lignes, téléchargées en 13 secondes dans un fichier CSV.</li>
+<li>Le script <code>p2_agreger_lignes.py</code> refait sur ce fichier ce que j'ai fait à la main : contrôles de qualité, créations par année et par statut, puis survie à 5 ans par cohorte.</li>
+<li>Les résultats sont identiques à ceux de la méthode 1. Les deux scripts sont présentés dans la partie Code.</li></ol></details>
+<details class="note" style="margin:0"><summary>Méthode 3 · En une seule requête · API Huwise</summary>
+<p class="mute" style="font-size:14px;margin:4px 0 0">Périmètre : Guadeloupe, Martinique, France hexagonale</p>
+<p style="margin:8px 0">Script Python écrit avec un assistant de code ; j'ai fixé les filtres et vérifié les résultats.</p>
+<ol style="margin:0"><li>Le script interroge l'API de la base avec les quatre filtres.</li>
+<li>Plutôt qu'une ligne par entreprise, le serveur compte directement les entreprises par année de création, année de fermeture, état et activité, et renvoie une ligne par combinaison.</li>
+<li>Trois requêtes pour la Guadeloupe, une par niveau de détail : le secteur (21 sections de la NAF), l'activité détaillée (groupes de la NAF) et le statut juridique. Elles donnent trois fichiers : 2 787 lignes pour les secteurs, 11 083 pour les activités et 749 pour les statuts.</li>
+<li>Pour la comparaison, deux requêtes de plus : la Martinique (393 lignes) et la France hexagonale (1 375 lignes). Ces deux fichiers ne détaillent ni les secteurs ni les activités : les entreprises y sont regroupées <b>par statut juridique</b> (entrepreneurs individuels et sociétés), pour comparer la survie à 5 ans des entreprises créées de 2014 à 2020.</li>
+<li>Les réponses sont enregistrées telles quelles, en JSON, en CSV et en Excel. Le script, <code>p2_telecharger_brut.py</code>, est présenté dans la partie Code.</li>
+<li>Un second script, <code>p2_calcul_survie.py</code>, lit ces fichiers sur mon poste et calcule les taux de survie, sans nouvel appel à l'API.</li></ol>
+<p style="margin:14px 0 6px">Dans ces fichiers, une ligne correspond à <b>un groupe d'entreprises</b> qui ont la même année de création, la même année de fermeture, le même état et la même activité (ou le même secteur, ou le même statut). Aperçu des 5 premières lignes du fichier des activités :</p>
+<div class="tbl"><table><thead><tr><th>yc</th><th>yf</th><th>dim</th><th>e</th><th>n</th></tr></thead><tbody><tr><td>2010</td><td>(vide)</td><td>Action sociale sans hébergement pour personnes âgées et pour personnes handicapées</td><td>Active</td><td>6</td></tr><tr><td>2010</td><td>(vide)</td><td>Action sociale sans hébergement pour personnes âgées et pour personnes handicapées</td><td>Cessée</td><td>2</td></tr><tr><td>2010</td><td>(vide)</td><td>Activité des médecins et des dentistes</td><td>Active</td><td>24</td></tr><tr><td>2010</td><td>(vide)</td><td>Activités administratives</td><td>Active</td><td>35</td></tr><tr><td>2010</td><td>(vide)</td><td>Activités administratives</td><td>Cessée</td><td>2</td></tr></tbody></table></div>
+<p class="mute" style="font-size:14px">« (vide) » : l'entreprise n'a pas de date de fermeture.</p>
+<p style="margin:8px 0 6px">Description des colonnes :</p>
+<div class="tbl"><table><thead><tr><th>Colonne</th><th>Ce qu'elle contient</th><th>Champ Sirene d'origine</th></tr></thead><tbody>
+<tr><td><code>yc</code></td><td>Année de création</td><td><code>datecreationunitelegale</code></td></tr>
+<tr><td><code>yf</code></td><td>Année de fermeture (vide si l'entreprise n'a pas de date de fermeture)</td><td><code>datefermetureunitelegale</code></td></tr>
+<tr><td><code>dim</code></td><td>Secteur, activité ou statut juridique, selon la requête</td><td><code>sectionunitelegale</code>, <code>divisionunitelegale</code> ou <code>categoriejuridiqueunitelegale</code></td></tr>
+<tr><td><code>e</code></td><td>État administratif : active ou cessée</td><td><code>etatadministratifunitelegale</code></td></tr>
+<tr><td><code>n</code></td><td>Nombre d'entreprises dans le groupe</td><td>calculé par le serveur (<code>count(*)</code>)</td></tr>
+</tbody></table></div></details>
+</div></div></div>
+
+<div class="etape"><b>2</b><div><h3>Contrôler la qualité des données</h3>
+<p>Contrôles faits à la main dans Excel (méthode 1). Le script de la méthode 2 refait les doublons, les valeurs manquantes et les cessées sans date de fermeture, et trouve les mêmes résultats.</p>
+<table style="margin:10px 0 6px;max-width:640px"><tbody>
+<tr><td>Doublons de SIREN</td><td style="text-align:right;white-space:nowrap">0</td></tr>
+<tr><td>Valeurs manquantes (SIREN, date de création, catégorie juridique, état)</td><td style="text-align:right;white-space:nowrap">0</td></tr>
+<tr><td>Entreprises actives avec une date de fermeture</td><td style="text-align:right;white-space:nowrap">0</td></tr>
+<tr><td>Dates de fermeture antérieures à la date de création</td><td style="text-align:right;white-space:nowrap">0</td></tr>
+<tr><td>Entreprises cessées sans date de fermeture (dont 601 créées de 2014 à 2020)</td><td style="text-align:right;white-space:nowrap">1 457</td></tr>
+</tbody></table>
+<p>Les données sont donc propres, avec une seule anomalie : les entreprises cessées sans date de fermeture. Seules celles créées de 2014 à 2020 comptent, car ce sont les seules cohortes sur lesquelles je calcule la survie à 5 ans (étape 3). Elles sont 601 sur 31 763 entreprises, moins de 2 % : les exclure change peu les taux.</p></div></div>
+
+<div class="etape"><b>3</b><div><h3>Fixer les règles</h3>
+<p>À partir de ces observations, j'ai fixé les règles suivantes :</p>
+<ul><li><b>suivre les entreprises par cohorte</b> : une cohorte regroupe toutes les entreprises créées la même année (la cohorte 2016, par exemple), pour les suivre ensemble dans le temps ;</li>
+<li><b>définition de la survie</b> : une entreprise créée l'année N « survit à 5 ans » si elle est encore active au 31 décembre de l'année N+5 (pas de date de fermeture, ou une fermeture après N+5) ;</li>
+<li>exclure des calculs de survie les entreprises cessées sans date de fermeture, faute de pouvoir les placer dans le temps ;</li>
+<li>ne calculer la survie à 5 ans que sur les entreprises créées de 2014 à 2020, les seules qui ont eu 5 ans pour faire leurs preuves (au 31 décembre 2025, la cohorte 2020 vient d'atteindre 5 ans) ;</li>
+<li>regrouper les statuts : code 1000 = entrepreneurs individuels ; tous les autres codes retenus (sociétés commerciales et sociétés civiles d'exploitation agricole) = sociétés ;</li>
+<li>donner un nom lisible à chaque activité et à chaque secteur ;</li>
+<li>ne comparer que les activités comptant au moins 300 créations sur la période 2014-2020, et, pour la croissance des secteurs, ceux qui comptaient au moins 90 créations en 2015.</li></ul></div></div>
+
+<div class="etape"><b>4</b><div><h3>Appliquer les règles : le bilan chiffré</h3>
+<p><b>Sélection du périmètre</b> (méthode 1) : sur les 222 293 entreprises de l'export, 112 764 sont créées avant 2010 et 7 765 après 2025 (en 2026) : elles sont écartées. Parmi les 101 764 créées de 2010 à 2025, 14 554 ont un statut juridique hors étude (associations, SCI, organismes publics…) : il reste 87 210 entreprises.</p>
+<figure style="margin:10px 0 0"><img src="captures/p2_lignes_2026.png" alt="Extrait du fichier Excel : entreprises créées en 2026, écartées de l'étude" style="max-width:min(760px,100%);border:1px solid #e8d3dc;border-radius:6px"><figcaption class="mute" style="font-size:14px;margin-top:6px">Extrait des entreprises créées en 2026 (filtre sur l'année) : elles sont écartées. La colonne SIREN est masquée.</figcaption></figure>
+<p style="margin-top:18px"><b>Entreprises utilisables pour les calculs de survie</b> :</p>
+<table style="margin:10px 0 6px;max-width:560px"><tbody>
+<tr><td>Entreprises créées en Guadeloupe de 2010 à 2025 (siège, statuts retenus)</td><td style="text-align:right;white-space:nowrap">87 210</td></tr>
+<tr><td>Cessées sans date de fermeture, exclues des calculs de survie</td><td style="text-align:right;white-space:nowrap">− 1 457</td></tr>
+<tr><td><b>Entreprises utilisables pour la survie</b></td><td style="text-align:right;white-space:nowrap"><b>85 753</b></td></tr>
+</tbody></table>
+<p>Les calculs de survie à 5 ans portent sur les cohortes 2014 à 2020 : 31 763 entreprises créées (16 155 entrepreneurs individuels et 15 608 sociétés), dont 601 exclues car cessées sans date de fermeture.</p>
+<p><b>Comparaison</b> : mêmes filtres et même définition pour la Martinique (32 975 entreprises créées de 2014 à 2020) et la France hexagonale (4 467 089).</p>
+<p><b>Seuils de taille</b> : 29 activités détaillées comptent au moins 300 créations entre 2014 et 2020 (21 736 entreprises au total). Pour les secteurs, les 15 présentés regroupent 85 953 des 87 210 entreprises ; les 1 257 autres ne sont pas présentés : 573 ont un code d'activité provisoire, et 684 relèvent de 5 petits secteurs (énergie 417, eau et déchets 260, industries extractives 4, ménages employeurs 2, administration publique 1). Les 15 secteurs présentés comptent chacun plus de 1 300 entreprises. Le classement par croissance garde les 14 secteurs qui comptaient au moins 90 créations en 2015 (la finance et l'assurance, 74 créations, en est exclue).</p></div></div>
+
+<div class="etape"><b>5</b><div><h3>Vérifier : les trois méthodes donnent les mêmes chiffres</h3>
+<p class="lecture" style="margin:10px 0 0">Les trois méthodes donnent les mêmes résultats pour la Guadeloupe : 87 210 entreprises créées de 2010 à 2025 (49 379 entrepreneurs individuels et 37 831 sociétés), dont 1 457 cessées sans date de fermeture (601 parmi celles créées de 2014 à 2020). Les créations par année et par statut sont identiques entre les méthodes 1 et 2, et avec les données de la méthode 3. La méthode 2 retrouve aussi les taux de survie à 5 ans de la partie Résultats, de 77 % pour la cohorte 2014 à 74 % pour la cohorte 2020, soit 78,3 % pour l'ensemble.</p></div></div>
+
+<div class="etape"><b>6</b><div><h3>Analyser</h3>
+<p>J'ai utilisé trois outils : Python pour l'évolution des créations et la survie par activité, SQL (avec DuckDB) pour classer les secteurs selon leur croissance et leur solidité, et R pour comparer les courbes de survie des trois territoires. Les résultats sont présentés dans la partie suivante, et le code dans la partie Code.</p></div></div>
+
+<div class="note" style="margin-top:30px"><p style="margin:0"><b>Mon usage de l'IA.</b> J'utilise un assistant d'IA pour m'aider à écrire le code Python, SQL et R, pas pour analyser à ma place : c'est moi qui fixe les règles et qui vérifie les résultats. Ici, les données sont publiques. Sur des données sensibles (santé, données personnelles), je ne partage avec l'IA que la structure du tableau (noms des colonnes, exemples fictifs) : le code tourne ensuite sur mon poste, et les données ne quittent jamais l'environnement sécurisé.</p></div>
+</details></div></section>
+
+<section class="band" id="resultats"><div class="wrap"><details class="sec"><summary><h2>Résultats</h2></summary>
+<h3>Graphique 1 · Combien d'entreprises se créent chaque année, et sous quel statut ?</h3><figure style="margin:0"><div class="chart"><img src="charts/p2_creations.svg" alt="Créations d&#x27;entreprises par an en Guadeloupe, 2010 à 2025, entrepreneurs individuels et sociétés"></div><figcaption class="cap">Créations d'entreprises par an en Guadeloupe, entrepreneurs individuels (micro-entrepreneurs compris) et sociétés. Python (matplotlib).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> les créations ont baissé de 5 116 en 2010 à 3 856 en 2014, puis ont plus que doublé pour atteindre 8 130 en 2025. De 2016 à 2018, les sociétés étaient plus nombreuses que les entrepreneurs individuels ; depuis, ce sont les entrepreneurs individuels qui tirent la hausse (57 % des créations en 2025).</p>
+<h3>Graphique 2 · Combien d'entreprises sont encore actives, année après année ?</h3><figure style="margin:0"><div class="chart"><img src="charts/p2_survie.svg" alt="Part des entreprises encore actives de 1 à 5 ans après leur création, en Guadeloupe, Martinique et France hexagonale : ensemble, entrepreneurs individuels et sociétés"></div><figcaption class="cap">Part des entreprises encore actives 1 à 5 ans après leur création, pour l'ensemble des entreprises, puis séparément pour les entrepreneurs individuels et les sociétés. Cohortes 2014–2020, entreprises cessées sans date de fermeture exclues. R (ggplot2).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> en Guadeloupe, 78 % des entreprises sont encore actives 5 ans après leur création, contre 84 % en Martinique et 67 % en France hexagonale. Mais le statut change tout : 92 % des sociétés guadeloupéennes tiennent 5 ans, contre 65 % des entrepreneurs individuels. Pour les entrepreneurs individuels, les trois territoires sont presque au même niveau (de 63 à 66 %) : l'avance des Antilles vient des sociétés (92 et 93 %, contre 75 % dans l'Hexagone).</p>
+<div class="tbl"><table style="max-width:560px"><thead><tr><th>Année de création</th><th style="text-align:right">Entreprises créées</th><th style="text-align:right">Actives 5 ans après</th></tr></thead><tbody>
+<tr><td>2014</td><td style="text-align:right">3 856</td><td style="text-align:right">77 %</td></tr>
+<tr><td>2015</td><td style="text-align:right">3 862</td><td style="text-align:right">79 %</td></tr>
+<tr><td>2016</td><td style="text-align:right">4 016</td><td style="text-align:right">80 %</td></tr>
+<tr><td>2017</td><td style="text-align:right">4 382</td><td style="text-align:right">80 %</td></tr>
+<tr><td>2018</td><td style="text-align:right">4 945</td><td style="text-align:right">82 %</td></tr>
+<tr><td>2019</td><td style="text-align:right">5 443</td><td style="text-align:right">77 %</td></tr>
+<tr><td>2020</td><td style="text-align:right">5 259</td><td style="text-align:right">74 %</td></tr>
+</tbody></table></div>
+<p class="lecture" style="margin-top:0"><b>Ce qu'on en retient :</b> d'une génération à l'autre, la survie à 5 ans reste entre 74 % et 82 %. Le taux de 78 % n'est donc pas porté par une seule année exceptionnelle. Les cohortes 2019 et 2020 sont les plus basses de la période.</p>
+<h3>Graphique 3 · Quelles activités tiennent le mieux, et lesquelles sont les plus fragiles ?</h3><figure style="margin:0"><div class="chart"><img src="charts/p2_activites.svg" alt="Survie à 5 ans par activité : les 7 meilleures et les 8 plus fragiles"></div><figcaption class="cap">Les 7 activités les plus solides et les 8 plus fragiles, parmi celles qui comptent au moins 300 créations entre 2014 et 2020. En terracotta : au-dessus de la moyenne guadeloupéenne (78 %) ; en framboise : moins de 70 % encore actives après 5 ans. Python (matplotlib).</figcaption></figure><p class="lecture"><b>Ce qu'on en retient :</b> l'écart entre activités va du simple au double. Les activités de location (machines, biens immobiliers) et l'agriculture dépassent 93 % ; à l'autre bout, moins d'une entreprise sur deux est encore active après 5 ans dans la vente sur les marchés (49 %) et les services auxiliaires des transports (48 %). La restauration, activité la plus créée parmi les 29 étudiées (1 767 entreprises), reste sous la moyenne avec 71 %.</p>
+<h3>En complément : croissance et solidité des secteurs</h3>
+<p>Au-delà des trois questions de départ : quels secteurs ont le plus progressé en dix ans, et leurs entreprises tiennent-elles ?</p>
+<div class="tbl"><table><thead><tr><th>Secteur</th><th style="text-align:right">Créations 2015</th><th style="text-align:right">Créations 2025</th><th style="text-align:right">Évolution</th><th style="text-align:right">Actives 5 ans après</th></tr></thead><tbody>
+<tr><td>Transports et entreposage</td><td style="text-align:right">97</td><td style="text-align:right">455</td><td style="text-align:right">+369 %</td><td style="text-align:right">72 %</td></tr>
+<tr><td>Autres services (coiffure, beauté…)</td><td style="text-align:right">135</td><td style="text-align:right">550</td><td style="text-align:right">+307 %</td><td style="text-align:right">73 %</td></tr>
+<tr><td>Immobilier (location de biens, agences…)</td><td style="text-align:right">203</td><td style="text-align:right">768</td><td style="text-align:right">+278 %</td><td style="text-align:right">88 %</td></tr>
+<tr><td>Services administratifs et de soutien (location de matériel, nettoyage…)</td><td style="text-align:right">464</td><td style="text-align:right">1 346</td><td style="text-align:right">+190 %</td><td style="text-align:right">84 %</td></tr>
+<tr><td>Industrie manufacturière</td><td style="text-align:right">196</td><td style="text-align:right">480</td><td style="text-align:right">+145 %</td><td style="text-align:right">81 %</td></tr>
+<tr><td>Activités spécialisées, scientifiques et techniques</td><td style="text-align:right">332</td><td style="text-align:right">725</td><td style="text-align:right">+118 %</td><td style="text-align:right">73 %</td></tr>
+</tbody></table></div>
+<p class="cap" style="margin-top:4px">Les 6 secteurs qui ont le plus progressé entre 2015 et 2025, parmi ceux qui comptaient au moins 90 créations en 2015. SQL (DuckDB).</p>
+<div class="grid2"><div><h3>Ce qui monte</h3><p>Les transports (taxis, VTC, livraison…) ont été multipliés par 4,7 entre 2015 et 2025 (97 → 455 créations), les services comme la coiffure et la beauté par 4 (135 → 550). Mais ces deux secteurs survivent moins bien que la moyenne : 72 et 73 % à 5 ans.</p></div>
+<div><h3>Ce qui monte et qui tient</h3><p>Sur les 14 secteurs comparés, la moitié a progressé de plus de 91 % entre 2015 et 2025, et la moitié garde plus de 76 % de ses entreprises après 5 ans. Seuls trois secteurs dépassent ces deux seuils à la fois : l'immobilier (+278 %, 88 % à 5 ans), les services administratifs et de soutien (+190 %, 84 %) et l'industrie manufacturière (+145 %, 81 %).</p></div></div>
+<div class="note" style="margin-top:18px"><p style="margin:0"><b>Secteur ou activité : pourquoi les chiffres diffèrent du graphique 3 ?</b> Un secteur réunit plusieurs activités, dont la survie peut être très différente. Le secteur des services administratifs et de soutien (84 % à 5 ans) comprend notamment la location de machines et d'équipements (98 %, 1 703 entreprises), la location de véhicules (84 %), le nettoyage (72 %) et les services de bureau (66 %, en framboise sur le graphique 3) : la location de machines, la plus nombreuse et la plus solide, tire la moyenne du secteur vers le haut. De même, le secteur de l'immobilier (88 %) réunit la location de biens immobiliers (94 %) et les agences immobilières (65 %).</p></div></details></div></section>
+<section class="band" id="code" style="background:var(--soft)"><div class="wrap"><details class="sec"><summary><h2>Code</h2></summary><p class="mute">Le code a été écrit avec l'aide d'une IA (Claude) comme assistant, puis relu, exécuté et vérifié. Les sorties affichées sont celles de l'exécution réelle.</p><div class="codeblk">
+<h3>1. Méthode 2 · Télécharger les lignes brutes</h3><p class="mute">Une ligne par entreprise, avec seulement les colonnes utiles : le serveur filtre, mon script récupère.</p>
+<details ><summary>Afficher le code Python · <code>p2_telecharger_lignes.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p2_telecharger_lignes.py">Ouvrir le fichier</a> · <button type="button" data-copy="p2_telecharger_lignes-py">Copier</button></span></div>
+<pre id="p2_telecharger_lignes-py"><code>&quot;&quot;&quot;Projet 2, méthode 2 — Télécharger les lignes BRUTES (une ligne par entreprise) via l&#x27;API Huwise.
+
+Source : API Huwise (anciennement Opendatasoft), jeu de données « economicref-france-sirene-v3 ».
+Contrairement à la méthode 3 (où le serveur compte les entreprises), ici on récupère chaque
+entreprise : une ligne = une entreprise, avec seulement les colonnes utiles.
+L&#x27;agrégation (comptages, survie) se fait ensuite sur mon poste, avec p2_agreger_lignes.py.
+
+Périmètre : Guadeloupe (département 971), siège de l&#x27;entreprise, créée du 01/01/2010 au
+31/12/2025, entrepreneurs individuels (1000), sociétés commerciales (5xxx) et SCEA (6597).
+
+Sortie : data/entreprises_lignes_brut.csv (séparateur « ; »), tel que renvoyé par l&#x27;API.
+&quot;&quot;&quot;
+import time
+from pathlib import Path
+import requests
+
+DOSSIER = Path(__file__).resolve().parent / &quot;data&quot;
+DOSSIER.mkdir(exist_ok=True)
+SORTIE = DOSSIER / &quot;entreprises_lignes_brut.csv&quot;
+
+API = (&quot;https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/&quot;
+       &quot;economicref-france-sirene-v3/exports/csv&quot;)
+
+# Les 7 colonnes utiles, côté entreprise (unité légale)
+CHAMPS = [
+    &quot;siren&quot;,
+    &quot;datecreationunitelegale&quot;,
+    &quot;datefermetureunitelegale&quot;,
+    &quot;etatadministratifunitelegale&quot;,
+    &quot;categoriejuridiqueunitelegale&quot;,
+    &quot;sectionunitelegale&quot;,
+    &quot;divisionunitelegale&quot;,
+]
+STATUTS = (&#x27;(categoriejuridiqueunitelegale=&quot;1000&quot; or startswith(categoriejuridiqueunitelegale,&quot;5&quot;) &#x27;
+           &#x27;or categoriejuridiqueunitelegale=&quot;6597&quot;)&#x27;)
+FILTRES = (&#x27;codedepartementetablissement=&quot;971&quot; and etablissementsiege=&quot;oui&quot; &#x27;
+           &quot;and datecreationunitelegale&gt;=date&#x27;2010-01-01&#x27; &quot;
+           f&quot;and datecreationunitelegale&lt;date&#x27;2026-01-01&#x27; and {STATUTS}&quot;)
+
+params = {&quot;select&quot;: &quot;, &quot;.join(CHAMPS), &quot;where&quot;: FILTRES}
+
+debut = time.time()
+print(&quot;Téléchargement en cours…&quot;)
+with requests.get(API, params=params, stream=True, timeout=600) as reponse:
+    reponse.raise_for_status()  # arrête le script si l&#x27;API renvoie une erreur
+    with open(SORTIE, &quot;wb&quot;) as fichier:
+        for morceau in reponse.iter_content(chunk_size=1 &lt;&lt; 20):
+            fichier.write(morceau)
+duree = time.time() - debut
+
+with open(SORTIE, encoding=&quot;utf-8-sig&quot;) as fichier:
+    nb_lignes = sum(1 for _ in fichier) - 1  # moins la ligne d&#x27;en-têtes
+print(f&quot;{nb_lignes:,} entreprises téléchargées en {duree:.0f} secondes -&gt; {SORTIE}&quot;.replace(&quot;,&quot;, &quot; &quot;))</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Téléchargement en cours…
+87 210 entreprises téléchargées en 13 secondes -&gt; ...\Méthode2\data\entreprises_lignes_brut.csv</code></pre></div><div class="codeblk">
+<h3>2. Méthode 2 · Agréger les lignes</h3><p class="mute">Contrôles de qualité, créations par année et par statut, survie à 5 ans par cohorte, calculés sur mon poste.</p>
+<details ><summary>Afficher le code Python · <code>p2_agreger_lignes.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p2_agreger_lignes.py">Ouvrir le fichier</a> · <button type="button" data-copy="p2_agreger_lignes-py">Copier</button></span></div>
+<pre id="p2_agreger_lignes-py"><code>&quot;&quot;&quot;Projet 2, méthode 2 — Agréger les lignes brutes : créations par année et par statut, survie.
+
+Entrée : data/entreprises_lignes_brut.csv (créé par p2_telecharger_lignes.py), une ligne par entreprise.
+Les règles sont celles de la partie Méthode : la survie à 5 ans se calcule sur les cohortes
+2014 à 2020, et les entreprises cessées sans date de fermeture sont exclues de ce calcul.
+&quot;&quot;&quot;
+from pathlib import Path
+import pandas as pd
+
+DOSSIER = Path(__file__).resolve().parent / &quot;data&quot;
+lignes = pd.read_csv(DOSSIER / &quot;entreprises_lignes_brut.csv&quot;, sep=&quot;;&quot;, dtype=str)
+
+# 1. Types et colonnes calculées
+lignes[&quot;creation&quot;] = pd.to_datetime(lignes[&quot;datecreationunitelegale&quot;])
+lignes[&quot;fermeture&quot;] = pd.to_datetime(lignes[&quot;datefermetureunitelegale&quot;])
+lignes[&quot;annee&quot;] = lignes[&quot;creation&quot;].dt.year
+lignes[&quot;statut&quot;] = lignes[&quot;categoriejuridiqueunitelegale&quot;].eq(&quot;1000&quot;).map(
+    {True: &quot;Entrepreneur individuel&quot;, False: &quot;Société&quot;})
+
+# 2. Contrôles de qualité
+print(&quot;Entreprises :&quot;, len(lignes))
+print(&quot;Doublons de SIREN :&quot;, lignes[&quot;siren&quot;].duplicated().sum())
+print(&quot;Valeurs manquantes (siren, création, catégorie, état) :&quot;,
+      int(lignes[[&quot;siren&quot;, &quot;datecreationunitelegale&quot;, &quot;categoriejuridiqueunitelegale&quot;,
+                  &quot;etatadministratifunitelegale&quot;]].isna().sum().sum()))
+cessee_sans_date = lignes[&quot;etatadministratifunitelegale&quot;].eq(&quot;Cessée&quot;) &amp; lignes[&quot;fermeture&quot;].isna()
+print(&quot;Cessées sans date de fermeture :&quot;, int(cessee_sans_date.sum()),
+      &quot;dont créées de 2014 à 2020 :&quot;, int((cessee_sans_date &amp; lignes[&quot;annee&quot;].between(2014, 2020)).sum()))
+
+# 3. Créations par année et par statut
+creations = pd.crosstab(lignes[&quot;annee&quot;], lignes[&quot;statut&quot;], margins=True, margins_name=&quot;Total&quot;)
+print(&quot;\nCréations par année et par statut :\n&quot;, creations)
+
+# 4. Survie à 5 ans : encore active au 31/12 de l&#x27;année de création + 5
+cohortes = lignes[lignes[&quot;annee&quot;].between(2014, 2020) &amp; ~cessee_sans_date].copy()
+cohortes[&quot;vivante&quot;] = cohortes[&quot;fermeture&quot;].isna() | (cohortes[&quot;fermeture&quot;].dt.year &gt; cohortes[&quot;annee&quot;] + 5)
+survie = cohortes.groupby(&quot;annee&quot;)[&quot;vivante&quot;].mean().round(3)
+print(&quot;\nSurvie à 5 ans par année de création :\n&quot;, survie)
+print(&quot;Survie à 5 ans, toutes cohortes :&quot;, round(cohortes[&quot;vivante&quot;].mean(), 3))</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Entreprises : 87210
+Doublons de SIREN : 0
+Valeurs manquantes (siren, création, catégorie, état) : 0
+Cessées sans date de fermeture : 1457 dont créées de 2014 à 2020 : 601
+
+Créations par année et par statut :
+ statut  Entrepreneur individuel  Société  Total
+annee
+2010                       3551     1565   5116
+2011                       3318     1566   4884
+2012                       3064     1470   4534
+2013                       2631     1481   4112
+2014                       2352     1504   3856
+2015                       2096     1766   3862
+2016                       1886     2130   4016
+2017                       1962     2420   4382
+2018                       2360     2585   4945
+2019                       2749     2694   5443
+2020                       2750     2509   5259
+2021                       3296     2943   6239
+2022                       3980     3315   7295
+2023                       4233     3283   7516
+2024                       4525     3096   7621
+2025                       4626     3504   8130
+Total                     49379    37831  87210
+
+Survie à 5 ans par année de création :
+ annee
+2014    0.770
+2015    0.789
+2016    0.803
+2017    0.801
+2018    0.816
+2019    0.772
+2020    0.741
+Name: vivante, dtype: float64
+Survie à 5 ans, toutes cohortes : 0.783</code></pre></div><div class="codeblk">
+<h3>3. Méthode 3 · Collecte des données brutes</h3><p class="mute">Téléchargement des réponses de l'API telles que Huwise les fournit, en JSON, en CSV et en Excel, sans aucune modification.</p>
+<details ><summary>Afficher le code Python · <code>p2_telecharger_brut.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p2_telecharger_brut.py">Ouvrir le fichier</a> · <button type="button" data-copy="p2_telecharger_brut-py">Copier</button></span></div>
+<pre id="p2_telecharger_brut-py"><code>&quot;&quot;&quot;Projet 2 — Télécharger les données BRUTES de la base Sirene (INSEE), sans aucune transformation.
+
+Source : API Huwise (anciennement Opendatasoft), jeu de données « economicref-france-sirene-v3 ».
+Le serveur compte lui-même les entreprises : une ligne = un groupe d&#x27;entreprises qui ont
+la même année de création (yc), la même année de fermeture (yf), le même secteur,
+la même activité ou le même statut juridique (dim) et le même état (e), avec leur nombre (n).
+
+Périmètre : siège de l&#x27;entreprise, créée du 01/01/2010 au 31/12/2025, entrepreneurs
+individuels (1000), sociétés commerciales (5xxx) et SCEA (6597).
+
+Sortie, dans un dossier &quot;data&quot; à côté de ce script, pour chaque requête :
+  - entreprises_brut_&lt;nom&gt;.json : la réponse de l&#x27;API telle quelle
+  - entreprises_brut_&lt;nom&gt;.csv  : le même tableau, lisible dans Excel
+  - entreprises_brut.xlsx       : tous les tableaux, un onglet par requête
+&quot;&quot;&quot;
+import json
+import time
+from pathlib import Path
+import requests
+import pandas as pd
+
+DOSSIER = Path(__file__).resolve().parent / &quot;data&quot;
+DOSSIER.mkdir(exist_ok=True)
+
+API = (&quot;https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/&quot;
+       &quot;economicref-france-sirene-v3/exports/json&quot;)
+STATUTS = (&#x27;(categoriejuridiqueunitelegale=&quot;1000&quot; or startswith(categoriejuridiqueunitelegale,&quot;5&quot;) &#x27;
+           &#x27;or categoriejuridiqueunitelegale=&quot;6597&quot;)&#x27;)
+
+
+def requete(dimension: str, territoire: str = &quot;971&quot;, debut: int = 2010, fin: int = 2026):
+    &quot;&quot;&quot;Interroge l&#x27;API et renvoie la réponse brute (liste de lignes), sans la modifier.&quot;&quot;&quot;
+    if territoire == &quot;hexagone&quot;:  # France hors Outre-mer : départements 97x exclus
+        lieu = &#x27;not startswith(codedepartementetablissement,&quot;97&quot;)&#x27;
+    else:
+        lieu = f&#x27;codedepartementetablissement=&quot;{territoire}&quot;&#x27;
+    params = {
+        &quot;select&quot;: &quot;count(*) as n&quot;,
+        &quot;where&quot;: (f&quot;{lieu} and etablissementsiege=\&quot;oui\&quot; &quot;
+                  f&quot;and datecreationunitelegale&gt;=date&#x27;{debut}-01-01&#x27; &quot;
+                  f&quot;and datecreationunitelegale&lt;date&#x27;{fin}-01-01&#x27; and {STATUTS}&quot;),
+        &quot;group_by&quot;: (f&quot;year(datecreationunitelegale) as yc, year(datefermetureunitelegale) as yf, &quot;
+                     f&quot;{dimension} as dim, etatadministratifunitelegale as e&quot;),
+    }
+    reponse = requests.get(API, params=params, timeout=600)
+    reponse.raise_for_status()  # arrête le script si l&#x27;API renvoie une erreur
+    return reponse.text
+
+
+# nom du fichier : (champ Sirene regroupé, territoire, première année, année de fin exclue)
+REQUETES = {
+    &quot;secteurs&quot;:   (&quot;sectionunitelegale&quot;, &quot;971&quot;, 2010, 2026),            # 21 grands secteurs NAF
+    &quot;activites&quot;:  (&quot;divisionunitelegale&quot;, &quot;971&quot;, 2010, 2026),           # activités : groupes NAF (3e niveau)
+    &quot;statut&quot;:     (&quot;categoriejuridiqueunitelegale&quot;, &quot;971&quot;, 2010, 2026),
+    &quot;martinique&quot;: (&quot;categoriejuridiqueunitelegale&quot;, &quot;972&quot;, 2014, 2021),  # comparaison, cohortes 2014-2020
+    &quot;hexagone&quot;:   (&quot;categoriejuridiqueunitelegale&quot;, &quot;hexagone&quot;, 2014, 2021),
+}
+
+tables = {}
+t0 = time.time()
+for nom, (dimension, territoire, debut, fin) in REQUETES.items():
+    print(f&quot;Requête « {nom} » en cours…&quot;)
+    texte = requete(dimension, territoire, debut, fin)
+    (DOSSIER / f&quot;entreprises_brut_{nom}.json&quot;).write_text(texte, encoding=&quot;utf-8&quot;)
+    df = pd.DataFrame(json.loads(texte), dtype=object)  # valeurs gardées telles quelles (2014 reste 2014)
+    df.to_csv(DOSSIER / f&quot;entreprises_brut_{nom}.csv&quot;, sep=&quot;;&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
+    tables[nom] = df
+    total = f&quot;{int(df[&#x27;n&#x27;].sum()):,}&quot;.replace(&quot;,&quot;, &quot; &quot;)
+    print(f&quot;  {len(df)} lignes, {df.shape[1]} colonnes, {total} entreprises au total&quot;)
+
+duree = time.time() - t0
+print(f&quot;\nDurée des 5 téléchargements : {duree:.0f} secondes&quot;)
+
+# --- Contrôles, sans rien modifier -------------------------------------------
+act = tables[&quot;activites&quot;]
+print(&quot;\nAperçu du fichier des activités (5 premières lignes) :&quot;)
+print(act.head().to_string(index=False))
+sans_date = act[act[&quot;yf&quot;].isna() &amp; (act[&quot;e&quot;] != &quot;Active&quot;)]
+print(f&quot;\nValeurs possibles de l&#x27;état (e) : {sorted(act[&#x27;e&#x27;].dropna().unique())}&quot;)
+print(f&quot;Entreprises cessées sans date de fermeture : {int(sans_date[&#x27;n&#x27;].sum())}&quot;)
+print(f&quot;  dont créées de 2014 à 2020 : &quot;
+      f&quot;{int(sans_date.loc[sans_date[&#x27;yc&#x27;].between(2014, 2020), &#x27;n&#x27;].sum())}&quot;)
+
+try:
+    with pd.ExcelWriter(DOSSIER / &quot;entreprises_brut.xlsx&quot;) as xl:
+        for nom, df in tables.items():
+            df.to_excel(xl, sheet_name=nom, index=False)
+    print(f&quot;\nFichiers créés dans {DOSSIER} : JSON, CSV et entreprises_brut.xlsx&quot;)
+except ImportError:
+    print(f&quot;\nFichiers JSON et CSV créés dans {DOSSIER} (pour l&#x27;Excel : pip install openpyxl)&quot;)</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Requête « secteurs » en cours…
+  2787 lignes, 5 colonnes, 87 210 entreprises au total
+Requête « activites » en cours…
+  11083 lignes, 5 colonnes, 87 210 entreprises au total
+Requête « statut » en cours…
+  749 lignes, 5 colonnes, 87 210 entreprises au total
+Requête « martinique » en cours…
+  393 lignes, 5 colonnes, 32 975 entreprises au total
+Requête « hexagone » en cours…
+  1375 lignes, 5 colonnes, 4 467 089 entreprises au total
+
+Durée des 5 téléchargements : 10 secondes
+
+Aperçu du fichier des activités (5 premières lignes) :
+  yc   yf                                                                                dim      e  n
+2010 None Action sociale sans hébergement pour personnes âgées et pour personnes handicapées Active  6
+2010 None Action sociale sans hébergement pour personnes âgées et pour personnes handicapées Cessée  2
+2010 None                                             Activité des médecins et des dentistes Active 24
+2010 None                                                          Activités administratives Active 35
+2010 None                                                          Activités administratives Cessée  2
+
+Valeurs possibles de l&#x27;état (e) : [&#x27;Active&#x27;, &#x27;Cessée&#x27;]
+Entreprises cessées sans date de fermeture : 1457
+  dont créées de 2014 à 2020 : 601
+
+Fichiers créés dans ...\Méthode3\data : JSON, CSV et entreprises_brut.xlsx</code></pre></div><div class="codeblk">
+<h3>4. Méthode 3 · Calcul de la survie</h3><p class="mute">Lit les fichiers bruts téléchargés au bloc 3 (sans nouvel appel à l'API), applique les règles et calcule les taux de survie.</p>
+<details ><summary>Afficher le code Python · <code>p2_calcul_survie.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p2_calcul_survie.py">Ouvrir le fichier</a> · <button type="button" data-copy="p2_calcul_survie-py">Copier</button></span></div>
+<pre id="p2_calcul_survie-py"><code>&quot;&quot;&quot;Projet 2 — Méthode 3 · Calcul de la survie à partir des fichiers bruts.
+
+Entrée : data/entreprises_brut_*.csv (produits par p2_telecharger_brut.py)
+Sortie : data/entreprises_agregats.json (utilisé par p2_analyse_entreprises.py)
+
+Une ligne des fichiers bruts = un groupe d&#x27;entreprises (année de création yc, année de
+fermeture yf, secteur / activité / statut dim, état e) et son nombre n.
+Règles : une entreprise créée l&#x27;année N « survit à k ans » si elle est encore active au
+31/12 de l&#x27;année N+k ; les entreprises cessées sans date de fermeture sont exclues.
+&quot;&quot;&quot;
+import json
+import pandas as pd
+
+COHORTES = (2014, 2020)   # les seules cohortes qui ont eu 5 ans au 31/12/2025
+
+# Noms courts pour les secteurs (sections NAF) et les activités (groupes NAF) présentés
+SECTEURS = {
+    &quot;Activités de services administratifs et de soutien&quot;: &quot;Services administratifs et de soutien&quot;,
+    &quot;Activités financières et d&#x27;assurance&quot;: &quot;Finance et assurance&quot;,
+    &quot;Activités immobilières&quot;: &quot;Immobilier&quot;,
+    &quot;Activités spécialisées, scientifiques et techniques&quot;: &quot;Activités spécialisées, scientifiques et techniques&quot;,
+    &quot;Agriculture, sylviculture et pêche&quot;: &quot;Agriculture, sylviculture et pêche&quot;,
+    &quot;Arts, spectacles et activités récréatives&quot;: &quot;Arts, spectacles et loisirs&quot;,
+    &quot;Autres activités de services&quot;: &quot;Autres services (coiffure, beauté…)&quot;,
+    &quot;Commerce ; réparation d&#x27;automobiles et de motocycles&quot;: &quot;Commerce et réparation auto&quot;,
+    &quot;Construction&quot;: &quot;Construction&quot;,
+    &quot;Enseignement&quot;: &quot;Enseignement&quot;,
+    &quot;Hébergement et restauration&quot;: &quot;Hébergement et restauration&quot;,
+    &quot;Industrie manufacturière&quot;: &quot;Industrie manufacturière&quot;,
+    &quot;Information et communication&quot;: &quot;Information et communication&quot;,
+    &quot;Santé humaine et action sociale&quot;: &quot;Santé humaine et action sociale&quot;,
+    &quot;Transports et entreposage&quot;: &quot;Transports et entreposage&quot;,
+}
+ACTIVITES = {
+    &quot;Location et location-bail d&#x27;autres machines, équipements et biens&quot;: &quot;Location de machines et équipements&quot;,
+    &quot;Culture et élevage associés&quot;: &quot;Culture et élevage associés&quot;,
+    &quot;Location et exploitation de biens immobiliers propres ou loués&quot;: &quot;Location de biens immobiliers&quot;,
+    &quot;Cultures non permanentes&quot;: &quot;Cultures non permanentes&quot;,
+    &quot;Activité des médecins et des dentistes&quot;: &quot;Médecins et dentistes&quot;,
+    &quot;Construction de bâtiments résidentiels et non résidentiels&quot;: &quot;Construction de bâtiments&quot;,
+    &quot;Hébergement touristique et autre hébergement de courte durée&quot;: &quot;Hébergement touristique (gîtes, locations courte durée)&quot;,
+    &quot;Autres travaux de construction spécialisés&quot;: &quot;Autres travaux de construction spécialisés&quot;,
+    &quot;Location et location-bail de véhicules automobiles&quot;: &quot;Location de véhicules&quot;,
+    &quot;Travaux d&#x27;installation électrique, plomberie et autres travaux d&#x27;installation&quot;: &quot;Électricité, plomberie, installation&quot;,
+    &quot;Autres activités pour la santé humaine&quot;: &quot;Autres activités de santé (infirmiers, kinés…)&quot;,
+    &quot;Commerce de détail en magasin non spécialisé&quot;: &quot;Commerce de détail non spécialisé (supérettes…)&quot;,
+    &quot;Travaux de finition&quot;: &quot;Travaux de finition&quot;,
+    &quot;Entretien et réparation de véhicules automobiles&quot;: &quot;Garages auto&quot;,
+    &quot;Programmation, conseil et autres activités informatiques&quot;: &quot;Informatique et programmation&quot;,
+    &quot;Autres commerces de détail en magasin spécialisé&quot;: &quot;Commerce de détail spécialisé&quot;,
+    &quot;Autres services personnels&quot;: &quot;Services personnels (coiffure, esthétique…)&quot;,
+    &quot;Activités de nettoyage&quot;: &quot;Nettoyage&quot;,
+    &quot;Activités d&#x27;architecture et d&#x27;ingénierie&quot;: &quot;Architecture et ingénierie&quot;,
+    &quot;Restaurants et services de restauration mobile&quot;: &quot;Restaurants et food trucks&quot;,
+    &quot;Conseil de gestion&quot;: &quot;Conseil de gestion&quot;,
+    &quot;Activités récréatives et de loisirs&quot;: &quot;Activités récréatives et de loisirs&quot;,
+    &quot;Commerce de détail hors magasin, éventaires ou marchés&quot;: &quot;Vente hors magasin (en ligne, à distance…)&quot;,
+    &quot;Activités administratives&quot;: &quot;Services de bureau (secrétariat, photocopie…)&quot;,
+    &quot;Autres activités d&#x27;enseignement&quot;: &quot;Autres enseignements (cours, coaching…)&quot;,
+    &quot;Activités immobilières pour compte de tiers&quot;: &quot;Agences immobilières&quot;,
+    &quot;Intermédiaires du commerce de gros&quot;: &quot;Intermédiaires du commerce de gros&quot;,
+    &quot;Commerce de détail sur éventaires et marchés&quot;: &quot;Vente sur les marchés&quot;,
+    &quot;Services auxiliaires des transports&quot;: &quot;Services auxiliaires des transports&quot;,
+}
+
+
+def lire(nom):
+    return pd.read_csv(f&quot;data/entreprises_brut_{nom}.csv&quot;, sep=&quot;;&quot;, encoding=&quot;utf-8-sig&quot;,
+                       dtype={&quot;dim&quot;: str})
+
+
+def survie(df, k, debut=COHORTES[0], fin=COHORTES[1], par=&quot;dim&quot;):
+    &quot;&quot;&quot;Part des entreprises encore actives k ans après leur création, par groupe.&quot;&quot;&quot;
+    d = df[df[&quot;yc&quot;].between(debut, fin)].copy()
+    cessee_sans_date = d[&quot;yf&quot;].isna() &amp; d[&quot;e&quot;].eq(&quot;Cessée&quot;)
+    d = d[~cessee_sans_date]
+    d[&quot;vivante&quot;] = d[&quot;yf&quot;].isna() | (d[&quot;yf&quot;] &gt; d[&quot;yc&quot;] + k)
+    g = d.assign(v=d[&quot;vivante&quot;] * d[&quot;n&quot;]).groupby(par)[[&quot;n&quot;, &quot;v&quot;]].sum()
+    return (g[&quot;v&quot;] / g[&quot;n&quot;]).round(3), g[&quot;n&quot;]
+
+
+# 1. Statuts : créations par an, survie par cohorte, courbes par territoire
+statut = lire(&quot;statut&quot;)
+statut[&quot;st&quot;] = statut[&quot;dim&quot;].eq(&quot;1000&quot;).map({True: &quot;ei&quot;, False: &quot;soc&quot;})
+creations = statut.pivot_table(index=&quot;yc&quot;, columns=&quot;st&quot;, values=&quot;n&quot;, aggfunc=&quot;sum&quot;)
+
+par_cohorte = {}
+for annee in range(2010, 2023):
+    s3 = survie(statut.assign(c=&quot;x&quot;), 3, annee, annee, par=&quot;c&quot;)[0]
+    s5 = survie(statut.assign(c=&quot;x&quot;), 5, annee, annee, par=&quot;c&quot;)[0] if annee &lt;= 2020 else None
+    par_cohorte[str(annee)] = {&quot;n&quot;: int(creations.loc[annee].sum()), &quot;s3&quot;: float(s3[&quot;x&quot;]),
+                               &quot;s5&quot;: None if s5 is None else float(s5[&quot;x&quot;])}
+
+courbes, effectifs = {}, {}
+for terr, fichier in [(&quot;guadeloupe&quot;, &quot;statut&quot;), (&quot;martinique&quot;, &quot;martinique&quot;),
+                      (&quot;france_hexagonale&quot;, &quot;hexagone&quot;)]:
+    df = lire(fichier)
+    df[&quot;st&quot;] = df[&quot;dim&quot;].eq(&quot;1000&quot;).map({True: &quot;ei&quot;, False: &quot;soc&quot;})
+    df[&quot;tout&quot;] = &quot;all&quot;
+    courbes[terr] = {str(k): {&quot;ei&quot;: float(survie(df, k, par=&quot;st&quot;)[0][&quot;ei&quot;]),
+                              &quot;soc&quot;: float(survie(df, k, par=&quot;st&quot;)[0][&quot;soc&quot;]),
+                              &quot;all&quot;: float(survie(df, k, par=&quot;tout&quot;)[0][&quot;all&quot;])}
+                     for k in range(1, 6)}
+    effectifs[terr] = int(df[df[&quot;yc&quot;].between(*COHORTES)][&quot;n&quot;].sum())
+    print(terr, effectifs[terr], &quot;entreprises créées 2014-2020 ; survie à 5 ans :&quot;,
+          courbes[terr][&quot;5&quot;])
+
+# 2. Secteurs : créations 2015 et 2025, survie à 3 et 5 ans
+sec = lire(&quot;secteurs&quot;)
+secteurs = {}
+for officiel, court in SECTEURS.items():
+    d = sec[sec[&quot;dim&quot;] == officiel]
+    secteurs[court] = {&quot;tot&quot;: int(d[&quot;n&quot;].sum()),
+                       &quot;y2015&quot;: int(d.loc[d[&quot;yc&quot;] == 2015, &quot;n&quot;].sum()),
+                       &quot;y2025&quot;: int(d.loc[d[&quot;yc&quot;] == 2025, &quot;n&quot;].sum()),
+                       &quot;s3&quot;: float(survie(d, 3)[0][officiel]),
+                       &quot;s5&quot;: float(survie(d, 5)[0][officiel])}
+
+# 3. Activités : survie à 5 ans, activités d&#x27;au moins 300 entreprises
+taux, n = survie(lire(&quot;activites&quot;), 5)
+act = pd.DataFrame({&quot;n&quot;: n, &quot;survie5&quot;: taux}).query(&quot;n &gt;= 300&quot;)
+act = act.sort_values(&quot;survie5&quot;, ascending=False)
+activites = [[ACTIVITES[a], int(r.n), float(r.survie5)] for a, r in act.iterrows()]
+print(len(activites), &quot;activités d&#x27;au moins 300 entreprises&quot;)
+
+json.dump({
+    &quot;source&quot;: &quot;Base Sirene (INSEE) via l&#x27;API Huwise (anciennement Opendatasoft), &quot;
+              &quot;jeu economicref-france-sirene-v3&quot;,
+    &quot;perimetre&quot;: &quot;Unités légales dont le siège est en Guadeloupe (971), créées 2010-2025 : &quot;
+                 &quot;entrepreneurs individuels (1000), sociétés commerciales (5xxx) et SCEA (6597). &quot;
+                 &quot;Entreprises cessées sans date de fermeture exclues des calculs de survie.&quot;,
+    &quot;definition_survie&quot;: &quot;Une entreprise créée l&#x27;année N &#x27;survit à k ans&#x27; si elle est encore active &quot;
+                         &quot;au 31/12 de l&#x27;année N+k (date de fermeture &gt; N+k ou absente).&quot;,
+    &quot;creations&quot;: {str(a): {&quot;ei&quot;: int(r.ei), &quot;soc&quot;: int(r.soc)} for a, r in creations.iterrows()},
+    &quot;courbe_survie_cohortes_2014_2020&quot;: {**courbes,
+                                         &quot;n_martinique&quot;: effectifs[&quot;martinique&quot;],
+                                         &quot;n_france_hexagonale&quot;: effectifs[&quot;france_hexagonale&quot;]},
+    &quot;survie_par_cohorte&quot;: par_cohorte,
+    &quot;secteurs&quot;: secteurs,
+    &quot;activites_survie5_cohortes_2014_2020&quot;: activites,
+}, open(&quot;data/entreprises_agregats.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;), ensure_ascii=False, indent=1)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>guadeloupe 31763 entreprises créées 2014-2020 ; survie à 5 ans : {&#x27;ei&#x27;: 0.646, &#x27;soc&#x27;: 0.921, &#x27;all&#x27;: 0.783}
+martinique 32975 entreprises créées 2014-2020 ; survie à 5 ans : {&#x27;ei&#x27;: 0.661, &#x27;soc&#x27;: 0.934, &#x27;all&#x27;: 0.84}
+france_hexagonale 4467089 entreprises créées 2014-2020 ; survie à 5 ans : {&#x27;ei&#x27;: 0.634, &#x27;soc&#x27;: 0.75, &#x27;all&#x27;: 0.671}
+29 activités d&#x27;au moins 300 entreprises</code></pre></div><div class="codeblk">
+<h3>5. Analyse et graphiques</h3><p class="mute">Créations par an et survie par activité.</p>
+<details open><summary>Afficher le code Python · <code>p2_analyse_entreprises.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p2_analyse_entreprises.py">Ouvrir le fichier</a> · <button type="button" data-copy="p2_analyse_entreprises-py">Copier</button></span></div>
+<pre id="p2_analyse_entreprises-py"><code>&quot;&quot;&quot;Projet 2 — Quels business marchent en Guadeloupe ?
+
+Entrée : data/entreprises_agregats.json (produit par p2_calcul_survie.py)
+Sortie : chiffres clés + 2 graphiques SVG + tables CSV pour R, SQL et Tableau/Power BI
+&quot;&quot;&quot;
+import json
+import pandas as pd
+import matplotlib.pyplot as plt
+from style import appliquer, FRAMBOISE, TERRE, CORAIL, GRIS, ENCRE2
+
+appliquer()
+d = json.load(open(&quot;data/entreprises_agregats.json&quot;, encoding=&quot;utf-8&quot;))
+
+# --- Créations par année et par statut ----------------------------------
+cre = pd.DataFrame(d[&quot;creations&quot;]).T
+cre.index = cre.index.astype(int)
+cre[&quot;total&quot;] = cre[&quot;ei&quot;] + cre[&quot;soc&quot;]
+print(f&quot;Entreprises créées 2010-2025 : {cre[&#x27;total&#x27;].sum():,}&quot;.replace(&quot;,&quot;, &quot; &quot;))
+print(f&quot;2010 : {cre.loc[2010, &#x27;total&#x27;]}  -&gt;  2025 : {cre.loc[2025, &#x27;total&#x27;]} &quot;
+      f&quot;({cre.loc[2025, &#x27;total&#x27;] / cre.loc[2010, &#x27;total&#x27;] - 1:+.0%})&quot;)
+print(f&quot;Part des entrepreneurs individuels en 2025 : {cre.loc[2025, &#x27;ei&#x27;] / cre.loc[2025, &#x27;total&#x27;]:.0%}&quot;)
+
+fig, ax = plt.subplots(figsize=(8, 3.8))
+ax.bar(cre.index, cre[&quot;ei&quot;], color=FRAMBOISE, width=0.66, label=&quot;Entrepreneurs individuels (dont micro)&quot;, zorder=3)
+ax.bar(cre.index, cre[&quot;soc&quot;], bottom=cre[&quot;ei&quot;] + 25, color=CORAIL, width=0.66, label=&quot;Sociétés (SARL, SAS…)&quot;, zorder=3)
+for x in (2010, 2014, 2025):
+    ax.text(x, cre.loc[x, &quot;total&quot;] + 180, f&quot;{cre.loc[x, &#x27;total&#x27;]:,}&quot;.replace(&quot;,&quot;, &quot; &quot;),
+            ha=&quot;center&quot;, fontsize=10, color=ENCRE2)
+ax.set_xticks(cre.index[::3])
+ax.set_ylim(0, 9200)
+ax.yaxis.set_major_formatter(lambda v, _: f&quot;{v:,.0f}&quot;.replace(&quot;,&quot;, &quot; &quot;))
+ax.legend(frameon=False, loc=&quot;upper left&quot;, fontsize=10)
+ax.grid(axis=&quot;x&quot;, visible=False)
+fig.tight_layout()
+fig.savefig(&quot;charts/p2_creations.svg&quot;)
+
+# --- Survie à 5 ans par activité ----------------------------------------
+act = pd.DataFrame(d[&quot;activites_survie5_cohortes_2014_2020&quot;], columns=[&quot;activite&quot;, &quot;n&quot;, &quot;survie5&quot;])
+fr5 = d[&quot;courbe_survie_cohortes_2014_2020&quot;][&quot;guadeloupe&quot;][&quot;5&quot;][&quot;all&quot;]
+sel = pd.concat([act.head(7), act.tail(8)]).sort_values(&quot;survie5&quot;)
+fig, ax = plt.subplots(figsize=(9.6, 5.6))
+couleurs = [FRAMBOISE if v &lt; 0.7 else (TERRE if v &gt;= fr5 else GRIS) for v in sel[&quot;survie5&quot;]]
+ax.barh(sel[&quot;activite&quot;], sel[&quot;survie5&quot;] * 100, color=couleurs, height=0.64, zorder=3)
+for i, (v, n) in enumerate(zip(sel[&quot;survie5&quot;], sel[&quot;n&quot;])):
+    ax.text(v * 100 + 0.8, i, f&quot;{v:.0%}&quot;.replace(&quot;%&quot;, &quot; %&quot;) + f&quot;   ({n:,} créées)&quot;.replace(&quot;,&quot;, &quot; &quot;),
+            va=&quot;center&quot;, fontsize=9.5, color=ENCRE2, zorder=5,
+            bbox=dict(fc=&quot;white&quot;, ec=&quot;none&quot;, pad=1.5))
+ax.axvline(fr5 * 100, color=ENCRE2, lw=1, ls=(0, (3, 3)), zorder=2)
+ax.text(fr5 * 100 + 0.6, -0.95, f&quot;moyenne Guadeloupe {fr5:.0%}&quot;.replace(&quot;%&quot;, &quot; %&quot;),
+        fontsize=9.5, color=ENCRE2, va=&quot;center&quot;)
+ax.set_xlim(0, 135)
+ax.set_ylim(-1.5, len(sel) - 0.4)
+ax.set_xticks(range(0, 101, 20))
+ax.set_xlabel(&quot;Entreprises encore actives 5 ans après leur création (%)&quot;)
+ax.grid(axis=&quot;y&quot;, visible=False)
+fig.tight_layout()
+fig.savefig(&quot;charts/p2_activites.svg&quot;)
+
+# --- Exports pour R, SQL et Tableau / Power BI --------------------------
+STATUTS = {&quot;all&quot;: &quot;Ensemble&quot;, &quot;ei&quot;: &quot;Entrepreneurs individuels&quot;, &quot;soc&quot;: &quot;Sociétés&quot;}
+rows = []
+for terr, courbe in d[&quot;courbe_survie_cohortes_2014_2020&quot;].items():
+    if isinstance(courbe, dict):
+        for cle, statut in STATUTS.items():
+            rows += [{&quot;territoire&quot;: terr, &quot;statut&quot;: statut, &quot;annee&quot;: 0, &quot;survie&quot;: 1.0}]
+            rows += [{&quot;territoire&quot;: terr, &quot;statut&quot;: statut, &quot;annee&quot;: int(k), &quot;survie&quot;: v[cle]}
+                     for k, v in courbe.items()]
+pd.DataFrame(rows).to_csv(&quot;data/entreprises_survie.csv&quot;, index=False)
+sec = pd.DataFrame(d[&quot;secteurs&quot;]).T.rename_axis(&quot;secteur&quot;).reset_index()
+sec.to_csv(&quot;data/entreprises_secteurs.csv&quot;, index=False)
+cre.rename_axis(&quot;annee&quot;).to_csv(&quot;data/entreprises_creations.csv&quot;)
+act.to_csv(&quot;data/entreprises_activites.csv&quot;, index=False)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Entreprises créées 2010-2025 : 87 210
+2010 : 5116  -&gt;  2025 : 8130 (+59%)
+Part des entrepreneurs individuels en 2025 : 57%</code></pre></div><div class="codeblk">
+<h3>6. Croissance et solidité des secteurs</h3><p class="mute">Deux requêtes SQL exécutées avec DuckDB, dont une avec CTE et médianes.</p>
+<details ><summary>Afficher le code SQL · <code>p2_requetes.sql</code></summary>
+<div class="codehead"><span>SQL</span><span><a href="code/p2_requetes.sql">Ouvrir le fichier</a> · <button type="button" data-copy="p2_requetes-sql">Copier</button></span></div>
+<pre id="p2_requetes-sql"><code>-- Projet 2 — Requêtes SQL (DuckDB) sur les tables exportées par Python
+-- Lancer : duckdb &lt; code/p2_requetes.sql   (depuis le dossier du projet)
+
+-- 1. Secteurs qui ont le plus progressé entre 2015 et 2025, avec leur survie à 5 ans
+SELECT
+    secteur,
+    y2015                                         AS creations_2015,
+    y2025                                         AS creations_2025,
+    ROUND(100.0 * (y2025 - y2015) / y2015)        AS evolution_pct,
+    ROUND(100 * s5)                               AS survie_5ans_pct
+FROM read_csv_auto(&#x27;data/entreprises_secteurs.csv&#x27;)
+WHERE y2015 &gt;= 90
+ORDER BY evolution_pct DESC
+LIMIT 6;
+
+-- 2. &quot;Croissance ET solidité&quot; : secteurs au-dessus de la médiane sur les deux critères
+WITH s AS (
+    SELECT secteur, (y2025 - y2015) / y2015 AS croissance, s5
+    FROM read_csv_auto(&#x27;data/entreprises_secteurs.csv&#x27;)
+    WHERE y2015 &gt;= 90
+)
+SELECT secteur,
+       ROUND(100 * croissance) AS croissance_pct,
+       ROUND(100 * s5)         AS survie_5ans_pct
+FROM s
+WHERE croissance &gt; (SELECT MEDIAN(croissance) FROM s)
+  AND s5         &gt; (SELECT MEDIAN(s5) FROM s)
+ORDER BY s5 DESC;
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>                                            secteur  creations_2015  creations_2025  evolution_pct  survie_5ans_pct
+                          Transports et entreposage            97.0           455.0          369.0             72.0
+                Autres services (coiffure, beauté…)           135.0           550.0          307.0             73.0
+                                         Immobilier           203.0           768.0          278.0             88.0
+              Services administratifs et de soutien           464.0          1346.0          190.0             84.0
+                           Industrie manufacturière           196.0           480.0          145.0             81.0
+Activités spécialisées, scientifiques et techniques           332.0           725.0          118.0             73.0
+
+                              secteur  croissance_pct  survie_5ans_pct
+                           Immobilier           278.0             88.0
+Services administratifs et de soutien           190.0             84.0
+             Industrie manufacturière           145.0             81.0</code></pre></div><div class="codeblk">
+<h3>7. Courbes de survie comparées</h3><p class="mute">Visualisation en R avec ggplot2 : un panneau par statut, une courbe par territoire.</p>
+<details ><summary>Afficher le code R · <code>p2_courbes_survie.R</code></summary>
+<div class="codehead"><span>R</span><span><a href="code/p2_courbes_survie.R">Ouvrir le fichier</a> · <button type="button" data-copy="p2_courbes_survie-R">Copier</button></span></div>
+<pre id="p2_courbes_survie-R"><code># Projet 2 — Courbes de survie par statut : Guadeloupe, Martinique, France hexagonale (R / ggplot2)
+# Entrée : data/entreprises_survie.csv   Sortie : charts/p2_survie.svg
+
+library(ggplot2)
+library(dplyr)
+
+s &lt;- read.csv(&quot;data/entreprises_survie.csv&quot;, fileEncoding = &quot;UTF-8&quot;) |&gt;
+  mutate(territoire = recode(territoire, guadeloupe = &quot;Guadeloupe&quot;,
+                             martinique = &quot;Martinique&quot;, france_hexagonale = &quot;France hexagonale&quot;),
+         territoire = factor(territoire, c(&quot;Guadeloupe&quot;, &quot;Martinique&quot;, &quot;France hexagonale&quot;)),
+         statut = factor(statut, c(&quot;Ensemble&quot;, &quot;Entrepreneurs individuels&quot;, &quot;Sociétés&quot;)))
+
+print(s |&gt; filter(annee == 5))
+
+# Étiquettes en bout de courbe, écartées d&#x27;au moins 3,6 points pour ne pas se chevaucher
+ecarter &lt;- function(y, ecart = 3.6) {
+  o &lt;- order(y); v &lt;- y[o]
+  for (i in seq_along(v)[-1]) v[i] &lt;- max(v[i], v[i - 1] + ecart)
+  v &lt;- v - max(0, (max(v) - max(y[o])) / 2)
+  y[o] &lt;- v; y
+}
+fin &lt;- s |&gt; filter(annee == 5) |&gt;
+  group_by(statut) |&gt; mutate(y_lab = ecarter(survie * 100)) |&gt; ungroup()
+
+g &lt;- ggplot(s, aes(annee, survie * 100, colour = territoire)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 2.4) +
+  geom_text(data = fin, aes(y = y_lab, label = paste0(round(survie * 100), &quot; %&quot;)),
+            hjust = 0, nudge_x = 0.25, size = 3.6, colour = &quot;#2a1a1e&quot;, show.legend = FALSE) +
+  facet_wrap(~statut, nrow = 1) +
+  scale_colour_manual(values = c(&quot;#b8325f&quot;, &quot;#e08a7a&quot;, &quot;#a9572f&quot;)) +
+  scale_x_continuous(breaks = 0:5, expand = expansion(add = c(0.2, 1.3))) +
+  scale_y_continuous(limits = c(60, 100), breaks = seq(60, 100, 10),
+                     labels = function(x) paste0(x, &quot; %&quot;)) +
+  labs(x = &quot;Années après la création&quot;, y = &quot;Entreprises encore actives&quot;, colour = NULL) +
+  theme_minimal(base_family = &quot;Inter&quot;, base_size = 12) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(colour = &quot;#f3ebe8&quot;),
+        panel.spacing.x = unit(1.4, &quot;lines&quot;),
+        strip.text = element_text(face = &quot;bold&quot;, size = 12.5, colour = &quot;#2a1a1e&quot;, hjust = 0),
+        axis.text = element_text(colour = &quot;#666666&quot;),
+        axis.title = element_text(colour = &quot;#666666&quot;, size = 11),
+        legend.position = &quot;top&quot;, legend.justification = &quot;left&quot;,
+        plot.background = element_rect(fill = &quot;white&quot;, colour = NA))
+
+ggsave(&quot;charts/p2_survie.svg&quot;, g, width = 10, height = 4.2)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>         territoire                    statut annee survie
+1        Guadeloupe                  Ensemble     5  0.783
+2        Guadeloupe Entrepreneurs individuels     5  0.646
+3        Guadeloupe                  Sociétés     5  0.921
+4        Martinique                  Ensemble     5  0.840
+5        Martinique Entrepreneurs individuels     5  0.661
+6        Martinique                  Sociétés     5  0.934
+7 France hexagonale                  Ensemble     5  0.671
+8 France hexagonale Entrepreneurs individuels     5  0.634
+9 France hexagonale                  Sociétés     5  0.750</code></pre></div></details></div></section>
+<section class="band" id="conclusion"><div class="wrap"><details class="sec" open><summary><h2>Conclusion</h2></summary><p class="concl">En Guadeloupe, 78 % des entreprises sont encore actives 5 ans après leur création. Mais derrière cette moyenne, l'écart est fort : les activités de location et l'agriculture durent le plus, la vente sur les marchés et les services auxiliaires des transports perdent plus de la moitié de leurs entreprises en 5 ans.</p>
+<p>Pour un projet de création, le statut compte autant que le secteur : 9 sociétés sur 10 sont encore actives après 5 ans, contre 2 entrepreneurs individuels sur 3. Or ce sont les entrepreneurs individuels qui portent la hausse des créations depuis 2019. Les secteurs qui progressent le plus vite (transports, coiffure et beauté) ne sont pas les plus solides ; seuls l'immobilier, les services administratifs et l'industrie manufacturière combinent forte croissance et bonne survie.</p>
+<h3>Trois méthodes : avantages et inconvénients</h3>
+<div class="tbl"><table><thead><tr><th></th><th>Méthode 1 · À la main (Excel)</th><th>Méthode 2 · Étape par étape (Python)</th><th>Méthode 3 · En une requête (Python + API)</th></tr></thead><tbody>
+<tr><td><b>Avantages</b></td><td><ul style="margin:0"><li>Aucune programmation nécessaire</li><li>On voit chaque entreprise, ligne par ligne : idéal pour comprendre les données</li><li>Utile pour vérifier un résultat obtenu autrement</li></ul></td><td><ul style="margin:0"><li>Une ligne par entreprise, comme à la main, mais téléchargée en 13 secondes</li><li>Reproductible : on relance les scripts pour mettre les données à jour</li><li>Contrôles de qualité et calculs écrits dans le code, donc vérifiables</li></ul></td><td><ul style="margin:0"><li>Rapide : le serveur ne renvoie que les comptages, pas toutes les entreprises</li><li>Passe à grande échelle : plus de 4 millions d'entreprises pour l'Hexagone</li><li>Reproductible : on relance le script pour mettre les données à jour</li></ul></td></tr>
+<tr><td><b>Inconvénients</b></td><td><ul style="margin:0"><li>Beaucoup d'étapes manuelles : colonnes à supprimer, formules et filtres à poser, tableau croisé à construire</li><li>Le site ne filtre pas sur la date de création : ce tri est à refaire dans Excel</li><li>Limité par Excel (environ 1 million de lignes) : impossible pour l'Hexagone</li><li>Tout est à refaire à chaque mise à jour, avec un risque d'erreur</li></ul></td><td><ul style="margin:0"><li>Demande de savoir programmer et de comprendre la syntaxe de l'API</li><li>Toutes les entreprises passent par mon poste : raisonnable pour 87 210 lignes, beaucoup plus lourd pour l'Hexagone (plus de 4 millions d'entreprises)</li><li>Dépend de la disponibilité de l'API</li></ul></td><td><ul style="margin:0"><li>Demande de savoir programmer et de comprendre la syntaxe de l'API</li><li>Les données arrivent déjà regroupées : on ne voit plus chaque entreprise</li><li>Dépend de la disponibilité de l'API</li></ul></td></tr>
+</tbody></table></div>
+<h3>Pour aller plus loin</h3>
+<p>Deux prolongements seraient naturels :</p>
+<ul><li><b>Analyser par commune</b> (colonne déjà présente dans l'export) : voir où se créent le plus d'entreprises et où elles durent le plus, par exemple entre la Grande-Terre et la Basse-Terre, ou entre les zones d'activité et les communes rurales. Il faudrait fixer un nombre minimum d'entreprises par commune, pour ne pas comparer des pourcentages calculés sur très peu de cas.</li>
+<li><b>Analyser par effectif</b> (colonne déjà présente dans l'export) : voir si les entreprises qui emploient des salariés durent plus longtemps. Il faudrait être prudent : l'effectif est mesuré à une date récente, et une entreprise qui a survécu a eu le temps de grandir.</li></ul>
+<p>Il serait aussi utile de suivre les cohortes 2021 à 2023, nées pendant la forte hausse des créations, quand elles auront atteint 5 ans.</p>
+<h3>Limites</h3><ul>
+<li>La « survie » mesurée ici est administrative : une entreprise sans activité mais jamais radiée compte comme active. Si les fermetures sont déclarées moins vite dans les Outre-mer, les taux de la Guadeloupe et de la Martinique (84 %) peuvent être gonflés par rapport à l'Hexagone.</li>
+<li>Comparer les activités entre elles en Guadeloupe reste fiable ; comparer les niveaux avec l'Hexagone demande plus de prudence.</li>
+<li>Les entreprises cessées sans date de fermeture sont exclues des calculs de survie. Comme elles ont toutes fermé, les taux de survie sont probablement un peu surestimés.</li>
+<li>Survivre n'est pas réussir : la base ne contient ni chiffre d'affaires ni bénéfice.</li></ul></details></div></section>
+<footer class="band"><div class="wrap next">
+<a class="btn ghost" style="color:#fff" href="index.html#projets">← Tous les projets</a>
+<span class="btn" aria-disabled="true" style="cursor:default">Projet suivant : les compétences attendues d&#x27;un data analyst →</span>
+</div></footer>
+<script>
+{const secs=[...document.querySelectorAll('details.sec')];
+document.getElementById('toutouvrir').addEventListener('click',()=>secs.forEach(d=>d.open=true));
+document.getElementById('toutfermer').addEventListener('click',()=>secs.forEach(d=>d.open=false));
+const ouvrir=()=>{const t=location.hash&&document.querySelector(location.hash);const d=t&&t.querySelector('details.sec');if(d)d.open=true};
+addEventListener('hashchange',ouvrir);ouvrir();
+document.querySelectorAll('nav.scroll a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href')+' details.sec');if(d)d.open=true}));}
+{document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+const t=document.getElementById(b.dataset.copy).innerText;
+try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch(e){b.textContent='Copie impossible'}
+setTimeout(()=>b.textContent='Copier',1800)}))}
+</script>
+</body>
+</html>

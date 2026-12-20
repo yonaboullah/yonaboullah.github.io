@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offres de data analyst</title>
+<meta name="claude:search" content="Projet d&#x27;analyse de 422 offres d&#x27;emploi de data analyst publiées sur France Travail : outils demandés, niveau d&#x27;expérience, salaires et lieux. Page de cas d&#x27;étude avec graphiques, code Python, SQL et R.">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{background:var(--sea);color:#fff}
+.phero .theme{color:#ffd0dd;font-weight:600;margin-bottom:12px}
+.phero p.lead{color:#ffe8ee;font-size:clamp(17px,1.6vw,19px)}
+.phero .fig b{color:#ffd0dd}.phero .fig span{color:#ffe8ee}
+.phero .tags li{background:#ffffff14;color:#fff;border-color:#ffffff30}
+section.band{border-top:1px solid var(--line);padding-block:clamp(20px,3vw,40px)}
+section h2{margin-bottom:.6em}
+.codeblk{margin:8px 0 34px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:48px;color:var(--ink)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h2{margin:0}
+details.sec[open]>summary{margin-bottom:.8em}
+.sombar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.sombar .scroll{padding:0;border:0;flex:1 1 auto}
+.plier{display:flex;gap:8px;flex:none}
+.plier button{font:inherit;font-size:14px;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.plier button:hover{border-color:var(--sun)}
+.lecture{background:var(--soft);border-radius:10px;padding:12px 16px;margin:-14px 0 30px;font-size:15.5px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--blue);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8325f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid var(--line);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.concl{font:600 clamp(19px,2vw,22px)/1.4 Inter,sans-serif;max-width:60ch}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="name" href="index.html">Yona Boullah</a>
+<a href="index.html#projets">Projets</a><a href="index.html#outils">Outils</a><a href="index.html#contact">Contact</a></div></nav>
+<header class="band phero"><div class="wrap">
+<div class="theme">Projet 3 · Marché de l&#x27;emploi</div>
+<h1>SQL et Power BI d&#x27;abord : ce que 422 offres de data analyst demandent vraiment</h1>
+<p class="lead">Je me prépare à ce métier, alors j'ai voulu savoir sur quoi concentrer mes efforts. J'ai collecté toutes les offres de data analyst en ligne sur France Travail et j'ai mesuré ce qu'elles demandent.</p>
+<ul class="tags"><li>France Travail</li><li>Python</li><li>pandas</li><li>regex</li><li>SQL</li><li>DuckDB</li><li>R</li><li>ggplot2</li></ul>
+<div class="figs"><div class="fig"><b>64 %</b><span>des offres citent SQL, l&#x27;outil le plus demandé</span></div><div class="fig"><b>41 %</b><span>citent Power BI, loin devant Tableau (16 %)</span></div><div class="fig"><b>28 %</b><span>acceptent les débutants, dont 64 offres en CDI</span></div><div class="fig"><b>45 000 €</b><span>salaire médian affiché, brut par an</span></div></div>
+</div></header>
+<div class="sombar"><nav class="scroll" aria-label="Sommaire"><a href="#objectif">Objectif</a><a href="#donnees">Données</a><a href="#methode">Méthode</a><a href="#resultats">Résultats</a><a href="#code">Code</a><a href="#conclusion">Conclusion</a></nav><div class="plier"><button type="button" id="toutouvrir">Tout déplier</button><button type="button" id="toutfermer">Tout replier</button></div></div>
+<section class="band" id="objectif"><div class="wrap"><details class="sec" open><summary><h2>Objectif</h2></summary><p>Les formations en data citent des dizaines d'outils. <b>Lesquels les recruteurs demandent-ils vraiment, à quel niveau d'expérience, et pour quel salaire ?</b> Et qu'est-ce que ça change pour une débutante qui vit en Guadeloupe ?</p></details></div></section>
+<section class="band" id="donnees"><div class="wrap"><details class="sec"><summary><h2>Données</h2></summary><table class="stack"><thead><tr><th>Source</th><th>Contenu</th><th>Volume</th></tr></thead><tbody>
+<tr><td>Offres publiées sur France Travail (dont offres partenaires), recherche « data analyst »</td><td>Intitulé, description complète, contrat, expérience demandée, salaire, lieu, métier ROME</td><td>426 offres actives au moment de la collecte ; 422 gardées après filtrage des intitulés</td></tr>
+</tbody></table>
+<p class="note">Les outils ne sont pas des champs prêts à l'emploi : ils sont cachés dans le texte libre des descriptions. Il a fallu les détecter avec des expressions régulières.</p></details></div></section>
+<section class="band" id="methode"><div class="wrap"><details class="sec"><summary><h2>Méthode</h2></summary><ol class="steps">
+<li><b>Collecte</b> : récupération des 426 numéros d'offres de la recherche, puis du détail de chaque offre au format JSON.</li>
+<li><b>Filtrage</b> : je garde les offres dont l'intitulé parle de data, données, analyste, BI, décisionnel ou reporting (422 offres).</li>
+<li><b>Détection des outils</b> par expressions régulières, avec des pièges à éviter : « excel » ne doit pas compter « excellent » ; « Tableau » (le logiciel) ne doit pas compter « tableau de bord » ; « R » ne doit pas compter « R&amp;D ». J'ai vérifié les règles en relisant des extraits.</li>
+<li><b>Variables</b> : niveau d'expérience regroupé en 4 classes, salaire annuel calculé au milieu de la fourchette affichée (mensuel × 12), type de contrat, département.</li>
+<li><b>Analyse</b> : fréquence des outils (Python), comparaison débutants / expérimentés (R), salaires par niveau (SQL avec DuckDB).</li>
+</ol></details></div></section>
+<section class="band" id="resultats"><div class="wrap"><details class="sec"><summary><h2>Résultats</h2></summary><figure style="margin:0"><div class="chart"><img src="charts/p3_outils.svg" alt="Part des 422 offres qui citent chaque outil"></div><figcaption class="cap">En rose : les outils que j'utilise. « IA » compte toute mention de l'intelligence artificielle, y compris dans la présentation de l'entreprise. Python (matplotlib).</figcaption></figure><figure style="margin:0"><div class="chart"><img src="charts/p3_niveaux.svg" alt="Outils cités dans les offres ouvertes aux débutants et dans les offres demandant 5 ans d&#x27;expérience ou plus"></div><figcaption class="cap">Les offres ouvertes aux débutants demandent davantage Excel et Power BI ; Tableau est plus demandé aux profils expérimentés. R (ggplot2).</figcaption></figure><div class="grid2"><div><h3>Niveau d'expérience demandé</h3><div id="exp"></div></div>
+<div><h3>Où sont les offres ?</h3><p>Au moins 178 offres (42 %) sont en Île-de-France, dont 94 à Paris. Il n'y en a <b>aucune en Guadeloupe</b> et 2 en Martinique. En revanche, 27 % des offres mentionnent le télétravail et 55 sont des missions en freelance.</p>
+<h3>Salaires</h3><p>Seules 132 offres (31 %) affichent un salaire. La médiane est de 45 000 € brut par an, et passe à 49 500 € pour 5 ans d'expérience et plus.</p></div></div></details></div></section>
+<section class="band" id="code" style="background:var(--soft)"><div class="wrap"><details class="sec"><summary><h2>Code</h2></summary><p class="mute">Le code a été écrit avec l'aide d'une IA (Claude) comme assistant, puis relu, exécuté et vérifié. Les sorties affichées sont celles de l'exécution réelle.</p><div class="codeblk">
+<h3>1. Collecte, nettoyage et détection des outils</h3><p class="mute">Récupération des offres, expressions régulières, calcul du niveau et du salaire.</p>
+<details ><summary>Afficher le code Python · <code>p3_collecte_france_travail.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p3_collecte_france_travail.py">Ouvrir le fichier</a> · <button type="button" data-copy="p3_collecte_france_travail-py">Copier</button></span></div>
+<pre id="p3_collecte_france_travail-py"><code>&quot;&quot;&quot;Projet 3 — Collecte : offres « data analyst » publiées sur France Travail.
+
+Étape 1 : récupérer les numéros d&#x27;offres de la recherche (20 par page).
+Étape 2 : lire le détail de chaque offre (JSON) : intitulé, contrat, expérience,
+          salaire, lieu, description.
+Étape 3 : détecter les outils cités avec des expressions régulières.
+Pour un usage régulier, l&#x27;API officielle « Offres d&#x27;emploi » (francetravail.io,
+compte gratuit) donne les mêmes champs.
+&quot;&quot;&quot;
+import re
+import time
+import json
+import requests
+import pandas as pd
+
+BASE = &quot;https://candidat.francetravail.fr&quot;
+s = requests.Session()
+s.headers[&quot;User-Agent&quot;] = &quot;portfolio-data-analyst (projet personnel)&quot;
+
+# --- 1. Numéros d&#x27;offres ---------------------------------------------------
+ids = []
+html = s.get(f&quot;{BASE}/offres/emploi/data-analyst/s28m18&quot;).text
+ids += re.findall(r&quot;detail/([0-9A-Z]{6,8})&quot;, html)
+for debut in range(20, 440, 20):
+    page = s.get(f&quot;{BASE}/offres/emploi.rechercheoffre:afficherplusderesultats/&quot;
+                 f&quot;{debut}-{debut + 19}/0?t:ac=data-analyst/s28m18&quot;,
+                 headers={&quot;X-Requested-With&quot;: &quot;XMLHttpRequest&quot;}).text
+    ids += re.findall(r&quot;detail/([0-9A-Z]{6,8})&quot;, page)
+    time.sleep(0.3)
+ids = list(dict.fromkeys(ids))
+print(len(ids), &quot;offres&quot;)
+
+# --- 2. Détail de chaque offre --------------------------------------------
+offres = []
+for i in ids:
+    offres.append(s.get(f&quot;{BASE}/api-descriptifoffre/offre/{i}&quot;).json())
+    time.sleep(0.2)
+df = pd.json_normalize(offres)
+df = df[df[&quot;intituleOffre&quot;].str.contains(
+    r&quot;data|donn[ée]|analys|\bBI\b|décisionnel|business intelligence|reporting&quot;, case=False, regex=True)]
+
+# --- 3. Variables d&#x27;analyse -------------------------------------------------
+OUTILS = {
+    &quot;SQL&quot;: r&quot;\bsql\b|postgre|mysql|t-sql|pl/sql|nosql&quot;, &quot;Python&quot;: r&quot;python|pandas&quot;,
+    &quot;Excel&quot;: r&quot;\bexcel\b&quot;, &quot;Power BI&quot;: r&quot;power\s?bi|powerbi|\bdax\b&quot;,
+    &quot;Tableau&quot;: r&quot;\bTableau\b(?! de| croisé)|tableau software&quot;,  # sensible à la casse
+    &quot;R&quot;: r&quot;(?:^|[\s,/(])R(?=[\s,/).;]|$)(?!&amp;)&quot;, &quot;Statistiques&quot;: r&quot;statisti&quot;,
+    &quot;Anglais&quot;: r&quot;anglais|english&quot;, &quot;ETL/ELT&quot;: r&quot;\betl\b|\belt\b|talend|alteryx|ssis|airflow&quot;,
+}
+SENSIBLE = {&quot;Tableau&quot;, &quot;R&quot;}
+texte = df[&quot;intituleOffre&quot;].fillna(&quot;&quot;) + &quot; &quot; + df[&quot;descriptif&quot;].fillna(&quot;&quot;)
+for outil, motif in OUTILS.items():
+    df[outil] = texte.str.contains(motif, case=outil in SENSIBLE, regex=True)
+
+
+def niveau(exp: str) -&gt; str:
+    if not isinstance(exp, str):
+        return &quot;Non précisé&quot;
+    if exp.startswith((&quot;Débutant&quot;, &quot;0 An&quot;)):
+        return &quot;Débutant accepté&quot;
+    m = re.match(r&quot;(\d+) (An|Mois)&quot;, exp)
+    if not m:
+        return &quot;Non précisé&quot;
+    annees = int(m[1]) / (12 if m[2] == &quot;Mois&quot; else 1)
+    return &quot;1-2 ans&quot; if annees &lt;= 2 else &quot;3-4 ans&quot; if annees &lt; 5 else &quot;5 ans et +&quot;
+
+
+def salaire_annuel(txt):
+    m = re.search(r&quot;(Annuel|Mensuel|Horaire) de ([\d.]+) Euros(?: à ([\d.]+) Euros)?&quot;, txt or &quot;&quot;)
+    if not m:
+        return None
+    bas, haut = float(m[2]), float(m[3] or m[2])
+    v = (bas + haut) / 2 * {&quot;Annuel&quot;: 1, &quot;Mensuel&quot;: 12, &quot;Horaire&quot;: 1607}[m[1]]
+    return v if 15_000 &lt;= v &lt;= 200_000 else None
+
+
+df[&quot;niveau&quot;] = df[&quot;experienceProfil.experience&quot;].map(niveau)
+df[&quot;contrat&quot;] = df[&quot;syntheseContrat&quot;].str.split(&quot; - &quot;).str[0]
+df[&quot;salaire&quot;] = df[&quot;salaire&quot;].map(salaire_annuel)
+df.to_csv(&quot;data/offres_detail.csv&quot;, index=False)
+print(df[list(OUTILS)].mean().sort_values(ascending=False).round(2))
+</code></pre></details></div><div class="codeblk">
+<h3>2. Analyse et graphique des outils</h3><p class="mute">Fréquences et chiffres clés.</p>
+<details open><summary>Afficher le code Python · <code>p3_analyse_offres.py</code></summary>
+<div class="codehead"><span>Python</span><span><a href="code/p3_analyse_offres.py">Ouvrir le fichier</a> · <button type="button" data-copy="p3_analyse_offres-py">Copier</button></span></div>
+<pre id="p3_analyse_offres-py"><code>&quot;&quot;&quot;Projet 3 — Ce que les recruteurs demandent vraiment aux data analysts.
+
+Entrée : data/offres_agregats.json (produit par p3_collecte_france_travail.py)
+Sortie : chiffres clés + graphique des outils + tables CSV pour R et SQL
+&quot;&quot;&quot;
+import json
+import pandas as pd
+import matplotlib.pyplot as plt
+from style import appliquer, FRAMBOISE, GRIS, ENCRE2
+
+appliquer()
+d = json.load(open(&quot;data/offres_agregats.json&quot;, encoding=&quot;utf-8&quot;))
+N = d[&quot;n&quot;]
+
+outils = pd.Series(d[&quot;outils&quot;]).sort_values(ascending=False)
+part = (outils / N * 100).round(1)
+print(f&quot;Offres analysées : {N}&quot;)
+print(part.head(8).to_string())
+print(f&quot;Débutants acceptés : {d[&#x27;experience&#x27;][&#x27;Débutant accepté&#x27;]} offres &quot;
+      f&quot;({d[&#x27;experience&#x27;][&#x27;Débutant accepté&#x27;] / N:.0%}), dont {d[&#x27;debutant_en_cdi&#x27;]} en CDI&quot;)
+print(f&quot;Salaire médian affiché : {d[&#x27;salaires_annuels_bruts&#x27;][&#x27;tous&#x27;][&#x27;med&#x27;]:,} € brut/an&quot;.replace(&quot;,&quot;, &quot; &quot;))
+print(f&quot;Télétravail mentionné : {d[&#x27;teletravail_mentionne&#x27;] / N:.0%} des offres&quot;)
+
+# --- Graphique : part des offres qui citent chaque outil -----------------
+MES_OUTILS = {&quot;SQL&quot;, &quot;Python&quot;, &quot;Excel&quot;, &quot;Power BI&quot;, &quot;Tableau&quot;, &quot;R&quot;}
+top = part.head(16).sort_values()
+couleurs = [FRAMBOISE if o in MES_OUTILS else GRIS for o in top.index]
+fig, ax = plt.subplots(figsize=(8, 5.2))
+ax.barh(top.index, top.values, color=couleurs, height=0.64, zorder=3)
+for i, v in enumerate(top.values):
+    ax.text(v + 0.8, i, f&quot;{v:.0f} %&quot;, va=&quot;center&quot;, fontsize=10, color=ENCRE2)
+ax.set_xlim(0, 75)
+ax.set_xlabel(f&quot;Part des {N} offres qui citent l&#x27;outil (%)&quot;)
+ax.grid(axis=&quot;y&quot;, visible=False)
+fig.tight_layout()
+fig.savefig(&quot;charts/p3_outils.svg&quot;)
+
+# --- Exports -------------------------------------------------------------
+rows = []
+for niveau, v in d[&quot;outils_par_experience&quot;].items():
+    for outil, nb in v.items():
+        if outil != &quot;n&quot;:
+            rows.append({&quot;niveau&quot;: niveau, &quot;outil&quot;: outil, &quot;nb&quot;: nb, &quot;n_offres&quot;: v[&quot;n&quot;]})
+pd.DataFrame(rows).to_csv(&quot;data/offres_outils_par_niveau.csv&quot;, index=False)
+sal = pd.DataFrame({k: v for k, v in d[&quot;salaires_annuels_bruts&quot;].items() if k != &quot;note&quot;}).T
+sal.rename_axis(&quot;niveau&quot;).to_csv(&quot;data/offres_salaires.csv&quot;)
+pd.Series(d[&quot;experience&quot;], name=&quot;nb&quot;).rename_axis(&quot;niveau&quot;).to_csv(&quot;data/offres_experience.csv&quot;)
+part.rename(&quot;part_pct&quot;).rename_axis(&quot;outil&quot;).to_csv(&quot;data/offres_outils.csv&quot;)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>Offres analysées : 422
+SQL                64.2
+Power BI           40.5
+Anglais            31.0
+Python             29.9
+Statistiques       24.9
+ETL/ELT            24.9
+IA (mentionnée)    23.0
+Excel              18.0
+Débutants acceptés : 119 offres (28%), dont 64 en CDI
+Salaire médian affiché : 45 000 € brut/an
+Télétravail mentionné : 27% des offres</code></pre></div><div class="codeblk">
+<h3>3. Salaires et outils par niveau</h3><p class="mute">Requêtes SQL avec agrégats filtrés (FILTER), exécutées avec DuckDB.</p>
+<details ><summary>Afficher le code SQL · <code>p3_requetes.sql</code></summary>
+<div class="codehead"><span>SQL</span><span><a href="code/p3_requetes.sql">Ouvrir le fichier</a> · <button type="button" data-copy="p3_requetes-sql">Copier</button></span></div>
+<pre id="p3_requetes-sql"><code>-- Projet 3 — Requêtes SQL (DuckDB) sur les tables exportées par Python
+
+-- 1. Salaire médian affiché selon l&#x27;expérience demandée (offres hors freelance)
+SELECT niveau,
+       n                     AS offres_avec_salaire,
+       med                   AS salaire_median_brut_annuel,
+       q1 || &#x27; – &#x27; || q3     AS fourchette_q1_q3
+FROM read_csv_auto(&#x27;data/offres_salaires.csv&#x27;)
+WHERE niveau &lt;&gt; &#x27;tous&#x27; AND niveau &lt;&gt; &#x27;Non précisé&#x27;
+ORDER BY med DESC, n DESC;
+
+-- 2. Pour chaque outil : à quel point il est demandé aux débutants vs aux profils 5 ans et +
+SELECT outil,
+       ROUND(100.0 * SUM(nb) FILTER (WHERE niveau = &#x27;Débutant accepté&#x27;)
+                   / MAX(n_offres) FILTER (WHERE niveau = &#x27;Débutant accepté&#x27;)) AS pct_debutant,
+       ROUND(100.0 * SUM(nb) FILTER (WHERE niveau = &#x27;5 ans et +&#x27;)
+                   / MAX(n_offres) FILTER (WHERE niveau = &#x27;5 ans et +&#x27;))       AS pct_5ans_et_plus
+FROM read_csv_auto(&#x27;data/offres_outils_par_niveau.csv&#x27;)
+GROUP BY outil
+ORDER BY pct_debutant DESC
+LIMIT 8;
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code>          niveau  offres_avec_salaire  salaire_median_brut_annuel fourchette_q1_q3
+      5 ans et +                   30                       49500    44000 – 58000
+         1-2 ans                   62                       45000    40000 – 52500
+Débutant accepté                   31                       45000    35664 – 59500
+         3-4 ans                    7                       45000    40000 – 46000
+
+          outil  pct_debutant  pct_5ans_et_plus
+            SQL          60.0              61.0
+       Power BI          34.0              30.0
+         Python          27.0              23.0
+        Anglais          25.0              28.0
+   Statistiques          23.0              18.0
+          Excel          21.0              13.0
+IA (mentionnée)          20.0              20.0
+        ETL/ELT          18.0              25.0</code></pre></div><div class="codeblk">
+<h3>4. Débutants contre profils expérimentés</h3><p class="mute">Graphique en haltères avec ggplot2.</p>
+<details ><summary>Afficher le code R · <code>p3_debutants_vs_seniors.R</code></summary>
+<div class="codehead"><span>R</span><span><a href="code/p3_debutants_vs_seniors.R">Ouvrir le fichier</a> · <button type="button" data-copy="p3_debutants_vs_seniors-R">Copier</button></span></div>
+<pre id="p3_debutants_vs_seniors-R"><code># Projet 3 — Outils demandés aux débutants vs aux profils 5 ans et + (R / ggplot2)
+# Entrée : data/offres_outils_par_niveau.csv   Sortie : charts/p3_niveaux.svg
+
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+
+o &lt;- read.csv(&quot;data/offres_outils_par_niveau.csv&quot;, encoding = &quot;UTF-8&quot;) |&gt;
+  filter(niveau %in% c(&quot;Débutant accepté&quot;, &quot;5 ans et +&quot;),
+         outil %in% c(&quot;SQL&quot;, &quot;Power BI&quot;, &quot;Python&quot;, &quot;Excel&quot;, &quot;Tableau&quot;, &quot;Statistiques&quot;, &quot;Anglais&quot;, &quot;R&quot;)) |&gt;
+  mutate(part = 100 * nb / n_offres)
+
+large &lt;- o |&gt; select(outil, niveau, part) |&gt; pivot_wider(names_from = niveau, values_from = part)
+print(large)
+
+ordre &lt;- large |&gt; arrange(`Débutant accepté`) |&gt; pull(outil)
+o$outil &lt;- factor(o$outil, ordre)
+
+g &lt;- ggplot(o, aes(part, outil)) +
+  geom_line(aes(group = outil), colour = &quot;#ddd3ce&quot;, linewidth = 1.6) +
+  geom_point(aes(colour = niveau), size = 3.6) +
+  geom_text(data = o |&gt; filter(niveau == &quot;Débutant accepté&quot;),
+            aes(label = paste0(round(part), &quot; %&quot;)), nudge_y = 0.33, size = 3.3, colour = &quot;#666666&quot;) +
+  scale_colour_manual(values = c(&quot;Débutant accepté&quot; = &quot;#c8406e&quot;, &quot;5 ans et +&quot; = &quot;#b5633a&quot;),
+                      breaks = c(&quot;Débutant accepté&quot;, &quot;5 ans et +&quot;), name = NULL) +
+  scale_x_continuous(limits = c(0, 70), labels = function(x) paste0(x, &quot; %&quot;)) +
+  labs(x = &quot;Part des offres qui citent l&#x27;outil&quot;, y = NULL) +
+  theme_minimal(base_family = &quot;Inter&quot;, base_size = 12) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(colour = &quot;#f3ebe8&quot;),
+        axis.text = element_text(colour = &quot;#666666&quot;),
+        axis.text.y = element_text(colour = &quot;#191919&quot;),
+        axis.title.x = element_text(colour = &quot;#666666&quot;, size = 10),
+        legend.position = &quot;top&quot;, legend.justification = &quot;left&quot;,
+        plot.background = element_rect(fill = &quot;white&quot;, colour = NA))
+
+ggsave(&quot;charts/p3_niveaux.svg&quot;, g, width = 8, height = 4.2)
+</code></pre></details><div class="codehead"><span>Sortie obtenue à l'exécution</span></div><pre class="out"><code># A tibble: 8 × 3
+  outil        `Débutant accepté` `5 ans et +`
+  &lt;chr&gt;                     &lt;dbl&gt;        &lt;dbl&gt;
+1 SQL                       59.7         61.1 
+2 Power BI                  34.5         29.6 
+3 Excel                     21.0         13.0 
+4 Python                    26.9         23.1 
+5 Statistiques              22.7         17.6 
+6 Tableau                    9.24        15.7 
+7 R                          5.04         3.70
+8 Anglais                   25.2         27.8</code></pre></div></details></div></section>
+<section class="band" id="conclusion"><div class="wrap"><details class="sec" open><summary><h2>Conclusion</h2></summary><p class="concl">Pour décrocher un premier poste de data analyst, SQL est indispensable (2 offres sur 3) et Power BI est le deuxième atout. Python est un plus, pas la base. Plus d'une offre sur quatre est ouverte aux débutants.</p>
+<p>Depuis la Guadeloupe, où ce poste n'est presque pas proposé localement, la piste réaliste est le télétravail (27 % des offres) ou le freelance. C'est le plan que j'en tire pour moi : renforcer SQL et Power BI, montrer des projets concrets comme ceux de ce site, et viser les postes à distance.</p>
+<h3>Limites</h3><ul>
+<li>C'est une photo des offres actives à un moment donné, sur France Travail seulement (pas LinkedIn ni Indeed).</li>
+<li>La détection par mots-clés reste imparfaite : un outil cité comme « un plus » compte autant qu'un outil exigé.</li>
+<li>Les salaires ne portent que sur les 31 % d'offres qui les affichent.</li></ul></details></div></section>
+<footer class="band"><div class="wrap next">
+<a class="btn ghost" style="color:#fff" href="index.html#projets">← Tous les projets</a>
+<a class="btn" href="phronesis.html">Projet suivant : l&#x27;outil de tri automatique de fichiers →</a>
+</div></footer>
+<script>
+{const secs=[...document.querySelectorAll('details.sec')];
+document.getElementById('toutouvrir').addEventListener('click',()=>secs.forEach(d=>d.open=true));
+document.getElementById('toutfermer').addEventListener('click',()=>secs.forEach(d=>d.open=false));
+const ouvrir=()=>{const t=location.hash&&document.querySelector(location.hash);const d=t&&t.querySelector('details.sec');if(d)d.open=true};
+addEventListener('hashchange',ouvrir);ouvrir();
+document.querySelectorAll('nav.scroll a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href')+' details.sec');if(d)d.open=true}));}
+{document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+const t=document.getElementById(b.dataset.copy).innerText;
+try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch(e){b.textContent='Copie impossible'}
+setTimeout(()=>b.textContent='Copier',1800)}))}
+</script>
+<script>
+{const exp=[["Débutant accepté",119],["1 à 2 ans",143],["3 à 4 ans",36],["5 ans et +",108],["Non précisé",16]];
+document.getElementById('exp').innerHTML=exp.map(([l,n])=>`<div style="display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0">
+<span style="font-size:15px">${l}</span><span style="background:var(--soft);border-radius:4px;height:20px"><span style="display:block;height:100%;width:${(n/143*100).toFixed(1)}%;background:${l.startsWith('Déb')?'var(--red)':'var(--sun)'};border-radius:4px"></span></span><span style="font-size:15px;text-align:right">${Math.round(n/422*100)} %</span></div>`).join('')}
+</script>
+</body>
+</html>
